@@ -306,6 +306,61 @@ canvas.hoa{position:absolute;inset:0;pointer-events:none;z-index:45}
 .tp .bd{display:flex;gap:10px;justify-content:center;align-items:stretch;height:130px;margin:4px 0 10px;background:var(--card);border-radius:16px;padding:8px 10px 6px;border:2px solid var(--line)}
 .tp .bd div{flex:0 1 52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px}
 .tp .bd i{display:block;width:100%;background:linear-gradient(180deg,var(--pri2),var(--pri));border-radius:8px 8px 3px 3px;min-height:4px;max-height:76px}
+/* ---------- CỖ MÁY ENTHALPY ---------- */
+.en .ctao{background:var(--xanhbg);border-radius:12px;padding:6px 10px;font-size:14.5px;margin:8px 0 0;text-align:center}
+.en .ve2{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:7px;margin-top:8px;display:grid;gap:6px}
+.en .ve2.rong{font-size:14.5px;padding:9px 12px;display:block}
+.en .ve2t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;padding:0 4px}
+.en .dauc{display:flex;gap:6px;flex:0 0 auto}
+.en .dauc button{width:46px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.en .dauc button.on{background:var(--pri);border-color:var(--gopri);color:var(--pri-ink)}
+.en .dong{padding:4px 6px}
+.en .dong .tn{font-size:16px}
+.en .dong .tn small{display:block;color:var(--mute);font-weight:700;font-size:13px;line-height:1.2}
+.en .dong button{width:46px;height:42px}
+.en .kqen{text-align:center;font-size:19px;font-weight:800;margin:8px 0 2px}
+.en .kqen b{font-size:25px;color:var(--pri);font-variant-numeric:tabular-nums}
+.en .hinh svg{width:min(86vw,330px)}
+/* ---------- NÚM ĐIỀU KHIỂN ---------- */
+@keyframes sui{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-52px);opacity:0}}
+.bb{animation:sui 1.5s linear infinite;opacity:0}
+.td2 .num{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);text-align:center}
+.td2 .num .nhan{font-weight:800;color:var(--mute);font-size:15px}
+.td2 .hangn{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}
+.td2 .hangn button{width:56px;height:52px;flex:0 0 auto;border-radius:15px;border:0;background:var(--soft);font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--go)}
+.td2 .hangn button:disabled{opacity:.35}
+.td2 .gtn{flex:1;min-width:0;font-size:15px;line-height:1.2}
+.td2 .gtn b{font-size:27px;color:var(--pri);font-variant-numeric:tabular-nums;white-space:nowrap}
+.td2 .nac{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.td2 .nac button{min-height:42px;min-width:48px;padding:4px 10px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:800;font-size:15px;cursor:pointer}
+.td2 .nac button.on{background:var(--pri);border-color:var(--gopri);color:var(--pri-ink)}
+/* ---------- THÁM TỬ ỐNG NGHIỆM ---------- */
+@keyframes sui2{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-58px);opacity:0}}
+.bb2{animation:sui2 1.3s linear infinite;opacity:0}
+.nb .thuoc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.nb .thuoc button{min-height:46px;padding:6px 14px;border-radius:99px;border:2px solid var(--xanh);background:var(--card);font-weight:800;font-size:15.5px;cursor:pointer;box-shadow:0 3px 0 var(--go)}
+.nb .thuoc button.on{background:var(--xanh);color:#fff}
+:root[data-theme="dark"] .nb .thuoc button.on{color:#10263d}
+.nb .gia{display:grid;gap:6px;background:linear-gradient(180deg,transparent 62%,#b07a45 62%,#8a5a2b 66%,transparent 66%);padding:0 2px}
+.nb .gia button{position:relative;border:2px solid transparent;border-radius:14px;background:none;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0}
+.nb .gia button.on{border-color:var(--hong);background:var(--soft)}
+.nb .gia svg{width:min(100%,74px);height:auto}
+.nb .gia i{font-style:normal;font-weight:900;font-size:15px;color:var(--mute)}
+.nb .gia em{font-style:normal;font-size:13px;line-height:1.2;min-height:46px;display:grid;place-items:center;font-weight:700;text-align:center}
+.nb .gia b{font-size:15px;background:var(--vangbg);border:2px solid var(--vang);border-radius:9px;padding:2px 4px;width:100%;text-align:center}
+.nb .gia b.trong{background:none;border-style:dashed;color:var(--mute);font-size:12.5px;font-weight:700}
+.nb .nhanc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.nb .nhanc button{min-height:48px;min-width:70px;padding:6px 14px;border-radius:14px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:900;font-size:17px;box-shadow:0 4px 0 var(--gopri);cursor:pointer}
+.nb .nhanc button.dung{opacity:.55}
+.nb .nhanc button:disabled{opacity:.35}
+.nb .sotay{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
+.nb .sotay td{border:1px solid var(--line);padding:4px 5px;text-align:center;line-height:1.25}
+.nb .sotay tr:first-child td,.nb .sotay td:first-child{font-weight:800;background:var(--soft)}
+/* ---------- LÒ PHẢN ỨNG ---------- */
+.sp .thesp{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sp .thesp button{min-height:56px;border-radius:15px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--go);font-weight:900;font-size:19px;cursor:pointer;padding:4px}
+.sp .thesp button.on{background:var(--pri);border-color:var(--gopri);color:var(--pri-ink);box-shadow:0 2px 0 var(--gopri);transform:translateY(2px)}
+.sp .thesp button.kpu{grid-column:1/-1;font-size:16px;min-height:48px}
 /* ---------- nét Hoá học: chia chương, ô nguyên tố, hoa văn vòng benzen ---------- */
 .chuong{margin:22px 0 4px;font-size:15px;font-weight:900;color:var(--mute);display:flex;align-items:center;gap:8px}
 .chuong::after{content:"";flex:1;height:2px;background:var(--line)}
@@ -313,7 +368,7 @@ canvas.hoa{position:absolute;inset:0;pointer-events:none;z-index:45}
 .the .ic.o-nt small{position:absolute;top:5px;left:6px;font-size:10px;font-weight:800;opacity:.9}
 .the .ic.o-nt b{font-size:26px;font-weight:900;color:#fff}
 .the .ic.o-nt em{font-style:normal;font-size:9.5px;font-weight:800;opacity:.9;margin-top:3px}
-.c1{background:#d9580f}.c2{background:#1d6fb8}.c3{background:#7c3aed}.c4{background:#16804f}
+.c1{background:#d9580f}.c2{background:#1d6fb8}.c3{background:#7c3aed}.c4{background:#16804f}.c5{background:#b45309}.c6{background:#d6336c}.c7{background:#0e7490}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -328,8 +383,11 @@ canvas.hoa{position:absolute;inset:0;pointer-events:none;z-index:45}
 const BAI = [['1','Thành phần của nguyên tử'],['2','Nguyên tố hoá học'],['3','Cấu trúc lớp vỏ electron nguyên tử'],['4','Ôn tập chương 1'],
   ['5','Cấu tạo của bảng tuần hoàn'],['6','Xu hướng biến đổi tính chất nguyên tử'],['7','Xu hướng biến đổi oxide, hydroxide'],['8','Định luật tuần hoàn'],['9','Ôn tập chương 2'],
   ['10','Quy tắc octet'],['11','Liên kết ion'],['12','Liên kết cộng hoá trị'],['13','Liên kết hydrogen và tương tác van der Waals'],['14','Ôn tập chương 3'],
-  ['15','Phản ứng oxi hoá – khử'],['16','Ôn tập chương 4']];
-const CHUONG = [[1, 4, 'Cấu tạo nguyên tử'], [5, 9, 'Bảng tuần hoàn các nguyên tố hoá học'], [10, 14, 'Liên kết hoá học'], [15, 16, 'Phản ứng oxi hoá – khử']];
+  ['15','Phản ứng oxi hoá – khử'],['16','Ôn tập chương 4'],
+  ['17','Biến thiên enthalpy trong các phản ứng hoá học'],['18','Ôn tập chương 5'],['19','Tốc độ phản ứng'],['20','Ôn tập chương 6'],
+  ['21','Nhóm halogen'],['22','Hydrogen halide. Muối halide'],['23','Ôn tập chương 7']];
+const CHUONG = [[1, 4, 'Cấu tạo nguyên tử'], [5, 9, 'Bảng tuần hoàn các nguyên tố hoá học'], [10, 14, 'Liên kết hoá học'], [15, 16, 'Phản ứng oxi hoá – khử'],
+  [17, 18, 'Năng lượng hoá học'], [19, 20, 'Tốc độ phản ứng'], [21, 23, 'Nguyên tố nhóm VIIA – halogen']];
 const $ = s => document.querySelector(s);
 const Q = new URLSearchParams(location.search);
 const MA = (Q.get('bai') || '').replace(/[^0-9]/g, '');
@@ -400,6 +458,10 @@ const ICON = {
   ion: ['#be185d', '<svg viewBox="0 0 48 48"><circle cx="14" cy="24" r="10" fill="#fff"/><text x="14" y="29" font-size="13" font-weight="800" text-anchor="middle" fill="#be185d">+</text><circle cx="35" cy="24" r="10" fill="#fde68a"/><text x="35" y="29" font-size="15" font-weight="800" text-anchor="middle" fill="#9d174d">−</text><circle cx="24.5" cy="12" r="3" fill="#a5f3fc"/></svg>'],
   sooxh: ['#4f46e5', '<svg viewBox="0 0 48 48"><text x="24" y="30" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">+6</text><path d="M8 38h32" stroke="#fde68a" stroke-width="3"/><circle cx="38" cy="12" r="6" fill="none" stroke="#fde68a" stroke-width="3"/><path d="m42 16 4 4" stroke="#fde68a" stroke-width="3"/></svg>'],
   trieuphu: ['#b45309', '<svg viewBox="0 0 48 48"><g font-family="Arial" font-weight="900" text-anchor="middle"><rect x="4" y="30" width="13" height="14" rx="3" fill="#fff"/><text x="10.5" y="41" font-size="9" fill="#b45309">H</text><rect x="17.5" y="18" width="13" height="14" rx="3" fill="#fff"/><text x="24" y="29" font-size="8" fill="#b45309">Li</text><rect x="31" y="6" width="13" height="14" rx="3" fill="#fde047"/><text x="37.5" y="17" font-size="8" fill="#92400e">Ne</text></g><path d="M8 26 20 14" stroke="#fde047" stroke-width="3" fill="none"/><path d="m15 13 6 0 0 6" stroke="#fde047" stroke-width="3" fill="none"/></svg>'],
+  enthalpy: ['#b45309', '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M6 44V5m-3 5 3-6 3 6"/><path d="M12 14h13" stroke="#fde68a" stroke-width="4"/><path d="M29 36h14" stroke="#fff" stroke-width="4"/><path d="M27 14v18m-4-5 4 6 4-6" stroke="#fde68a"/></svg>'],
+  tocdo: ['#d6336c', '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M6 34a18 18 0 1 1 36 0"/><path d="M24 34 34 20" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="34" r="3.5" fill="#fff"/><path d="M12 42h24"/></svg>'],
+  nhanbiet: ['#0e7490', '<svg viewBox="0 0 48 48"><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6h12M8 6v30a4 4 0 0 0 8 0V6M19 6h12M21 6v30a4 4 0 0 0 8 0V6M32 6h12M34 6v30a4 4 0 0 0 8 0V6"/></g><path d="M9.5 24h5v12a2.5 2.5 0 0 1-5 0z" fill="#fff"/><path d="M22.500 20h5v16a2.500 2.500 0 0 1-5 0z" fill="#fde68a"/><path d="M35.500 28h5v8a2.500 2.500 0 0 1-5 0z" fill="#f59e0b"/></svg>'],
+  sanpham: ['#be123c', '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M18 4h12M20 4v14L8 38q-2 6 4 6h24q6 0 4-6L28 18V4"/><path d="M14 32h20l4 7q0 3-3 3H13q-3 0-3-3z" fill="#fde68a" stroke="none"/><circle cx="22" cy="27" r="2" fill="#fff" stroke="none"/><circle cx="28" cy="23" r="2" fill="#fff" stroke="none"/></svg>'],
   canbang: ['#059669', '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6"><path d="M24 6v34M12 40h24M8 14h32"/><path d="M8 14 3 26h10zM40 14l-5 12h10z" fill="#fde68a"/><circle cx="24" cy="8" r="3" fill="#fff"/></svg>'],
 };
 
@@ -466,6 +528,10 @@ function cachChoi(t) {
       : ['Xem số electron lớp ngoài cùng (chấm vàng).', 'Chọn Nhường hay Nhận và số electron để đạt cấu hình khí hiếm.', 'Bấm Tạo ion để kiểm tra.'],
     sooxh: ['Nhìn công thức, tìm nguyên tử được gạch chân.', 'Chạm vào số oxi hoá đúng của nguyên tử đó.', `Có ${g || 90} giây — đúng liên tiếp được thưởng chuỗi 🔥.`],
     trieuphu: ['Mỗi câu có 4 phương án — chạm chọn rồi bấm 🔒 Chốt đáp án.', 'Đúng thì leo 1 bậc trên dãy H → Ne; qua ô B là có mốc an toàn giữ điểm.', 'Có 3 quyền trợ giúp: ✂️ 50:50, 🙋 Hỏi cả lớp, 🔄 Đổi câu. Không chắc thì có thể Dừng để giữ điểm.'],
+    enthalpy: ['Đọc phương trình: tính theo nhiệt tạo thành (ΔfH) hay năng lượng liên kết (Eb).', 'Chọn dấu + hoặc − cho mỗi vế, bấm + / − để nạp hệ số. Máy cộng ngay và vẽ giản đồ năng lượng.', 'Kiểm tra xong, trả lời: toả nhiệt hay thu nhiệt? Mỗi phản ứng có 3 lần kiểm tra.'],
+    tocdo: ['Đọc yêu cầu trên bảng xanh.', 'Vặn núm (chạm nấc hoặc − / +) tới giá trị em tính được.', 'Bấm ▶ Chạy phản ứng. Chưa đúng thì máy gợi ý, em được chỉnh lại 1 lần.'],
+    nhanbiet: ['Chạm thuốc thử để thử tất cả các ống nghiệm.', 'Sổ tay tự ghi hiện tượng của từng ống.', 'Chạm vào ống rồi chạm tên chất để dán nhãn. Có 2 lần nộp kết quả.'],
+    sanpham: ['Đọc chất tham gia và điều kiện phản ứng.', 'Chạm chọn ĐỦ các chất sản phẩm, hoặc «Không phản ứng».', 'Bấm 🔥 Cho phản ứng. Mỗi phản ứng có 2 lần thử.'],
     canbang: ['Chỉnh hệ số trước mỗi chất bằng + / −.', 'Bảng bên dưới báo nguyên tố nào còn lệch (dòng đỏ).', 'Cân bằng xong, chạm chọn chất khử và chất oxi hoá.'],
   })[t.loai] || [];
 }
@@ -1064,6 +1130,183 @@ ENG.trieuphu = c => {
     ve();
   }
   cau();
+};
+
+/* 14. CỖ MÁY ENTHALPY — muc: {k:'tao'|'lk', de, ct, dau:[dấu vế đầu, dấu vế sp], hang:[[[tên, giá trị, hệ số]…],[…]], kq, kqv, g}
+   Học sinh chọn dấu cho mỗi vế và hệ số nhân của từng chất/liên kết; máy cộng ngay và vẽ giản đồ năng lượng */
+ENG.enthalpy = c => {
+  const tatCa = tron(c.t.muc), so = c.t.so || 5, nua = Math.ceil(so / 2);   // có đủ cả hai cách tính
+  let ds = tatCa.filter(m => m.k === 'lk').slice(0, nua).concat(tatCa.filter(m => m.k === 'tao').slice(0, so - nua));
+  ds = tron(ds.concat(tatCa.filter(m => !ds.includes(m))).slice(0, so));
+  let k = 0, diemV = 0;
+  c.san.innerHTML = '<div class="cuon xg en" id="en"></div>';
+  const sv = v => (Math.round(v * 10) / 10).toString().replace('.', ',').replace('-', '−');
+  const svd = v => (v > 0 ? '+' : '') + sv(v);
+  function gianDo(t, m, dung) {   // mức năng lượng chất đầu – sản phẩm
+    const hop = m.hang.flat().reduce((a, x) => a + Math.abs(x[1]) * 4, 1), d = Math.max(-1, Math.min(1, Math.sign(t) * Math.pow(Math.abs(t) / hop, 0.45) * 1.5));
+    const y0 = 66, y1 = y0 - d * 48, mau = t < 0 ? 'var(--pri)' : t > 0 ? 'var(--xanh)' : '#8a7a68';
+    return `<svg viewBox="0 0 320 132" role="img" aria-label="Giản đồ năng lượng"><rect x="1" y="1" width="318" height="130" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <path d="M18 122V12m-5 7 5-8 5 8" stroke="var(--mute)" stroke-width="2" fill="none"/><text x="28" y="18" font-size="11" fill="var(--mute)" font-weight="700">năng lượng</text>
+      <path d="M40 ${y0}H132" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="86" y="${y0 < y1 ? y0 - 8 : y0 + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Chất đầu</text>
+      <path d="M132 ${y0}H230" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/><path d="M200 ${y1}H300" stroke="${mau}" stroke-width="4" stroke-linecap="round"/><text x="250" y="${y1 < y0 ? y1 + 18 : Math.min(127, y1 + 17)}" text-anchor="middle" font-size="13" font-weight="800" fill="${mau}">Sản phẩm</text>
+      ${Math.abs(y1 - y0) > 8 ? `<path d="M166 ${y0}V${y1}m-6 ${y1 > y0 ? -8 : 8} 6 ${y1 > y0 ? 8 : -8} 6 ${y1 > y0 ? -8 : 8}" stroke="${mau}" stroke-width="3.5" fill="none"/>` : ''}
+      ${dung ? `<text x="250" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="${mau}">${t < 0 ? '🔥 toả nhiệt' : '❄️ thu nhiệt'}</text>` : ''}</svg>`;
+  }
+  function muc() {
+    if (k >= ds.length) return c.ket(diemV / ds.length, `Em tính đúng ${Math.round(diemV * 10) / 10}/${ds.length} phản ứng.`);
+    c.phu((k + 1) + '/' + ds.length);
+    const m = ds[k], dau = [0, 0], n = m.hang.map(v => v.map(() => 0)); let lan = 0, xong = false, goiY = false;
+    const tong = () => m.hang.reduce((t, v, j) => t + dau[j] * v.reduce((s, x, i) => s + x[1] * n[j][i], 0), 0);
+    const ten = ['Chất đầu', 'Sản phẩm'], vai = m.k === 'lk' ? ['liên kết bị phá vỡ', 'liên kết hình thành'] : ['các chất phản ứng', 'các chất tạo thành'];
+    const dvHang = m.k === 'lk' ? 'Eb' : 'ΔfH';
+    const ve = () => {
+      const t = tong(), cu = $('#en').scrollTop;
+      $('#en').innerHTML = `<div class="de">⚙️ <b>${viet(m.de)}</b><small>${m.k === 'lk' ? 'Tính ΔrH theo NĂNG LƯỢNG LIÊN KẾT (các chất ở thể khí)' : 'Tính ΔrH theo NHIỆT TẠO THÀNH'}</small></div>
+        ${m.ct ? `<div class="ctao">🔎 ${viet(m.ct)}</div>` : ''}
+        ${m.hang.map((v, j) => v.length ? `<div class="ve2"><div class="ve2t"><span><b>${ten[j]}</b> – ${vai[j]}</span><span class="dauc"><button data-v="${j}" data-s="1" class="${dau[j] === 1 ? 'on' : ''}" aria-label="Dấu cộng cho ${ten[j]}">+</button><button data-v="${j}" data-s="-1" class="${dau[j] === -1 ? 'on' : ''}" aria-label="Dấu trừ cho ${ten[j]}">−</button></span></div>
+          ${v.map((x, i) => `<div class="dong"><span class="tn"><span>${viet(x[0])}<small>${dvHang} = ${sv(x[1])} kJ/mol</small></span></span><button data-j="${j}" data-i="${i}" data-d="-1" aria-label="Bớt">−</button><b>${n[j][i]}</b><button data-j="${j}" data-i="${i}" data-d="1" aria-label="Thêm">+</button></div>`).join('')}</div>` : `<div class="ve2 rong"><b>${ten[j]}</b>: chỉ có đơn chất, ΔfH = 0</div>`).join('')}
+        <div class="kqen">ΔrH = <b>${t ? svd(t) : '0'}</b> kJ</div>
+        <div class="hinh">${gianDo(t, m, false)}</div>
+        ${goiY ? `<div class="bao">💡 ${m.k === 'lk' ? 'ΔrH = ΣEb(chất đầu) − ΣEb(sản phẩm). Đếm số liên kết trong 1 phân tử rồi nhân hệ số của chất.' : 'ΔrH = ΣΔfH(sản phẩm) − ΣΔfH(chất đầu). Nhân ΔfH của mỗi chất với hệ số trong phương trình.'}</div>` : ''}
+        <div class="hang">${goiY ? '' : '<button class="nut phu" id="gy">💡 Gợi ý (−3)</button>'}<button class="nut" id="kt">Kiểm tra ✔</button></div>`;
+      $('#en').scrollTop = cu;
+      document.querySelectorAll('.dauc button').forEach(b => b.onclick = () => { dau[+b.dataset.v] = +b.dataset.s; am('cham'); ve(); });
+      document.querySelectorAll('.en .dong button').forEach(b => b.onclick = () => { const j = +b.dataset.j, i = +b.dataset.i; n[j][i] = Math.max(0, Math.min(20, n[j][i] + +b.dataset.d)); am('cham'); ve(); });
+      const gy = $('#gy'); if (gy) gy.onclick = () => { goiY = true; c.cong(-Math.min(3, c.diem)); ve(); };
+      $('#kt').onclick = kiem;
+    };
+    function kiem() {
+      const thieu = m.hang.some((v, j) => v.length && !dau[j]);
+      if (thieu) { am('sai'); return c.giai(false, 'Em chưa chọn dấu cho cả hai vế', 'Bấm + hoặc − ở góc phải của mỗi vế nhé.', null, 'Chọn dấu'); }
+      lan++;
+      const saiDau = m.hang.some((v, j) => v.length && dau[j] !== m.dau[j]), saiSo = m.hang.some((v, j) => v.some((x, i) => n[j][i] !== x[2]));
+      if (!saiDau && !saiSo) { am('dung'); xong = true; c.cong(lan === 1 ? 10 : 5, lan === 1); ve(); return hoi(lan === 1 ? 0.8 : 0.5); }
+      if (lan < 3) { am('sai'); rungMay(80); c.hong(); return c.giai(false, '✘ Máy chưa chạy đúng', (saiDau ? '<b>Dấu</b> của một vế chưa đúng. ' + (m.k === 'lk' ? 'Theo năng lượng liên kết: phá vỡ liên kết thì THU, hình thành liên kết thì TOẢ.' : 'Theo nhiệt tạo thành: lấy sản phẩm TRỪ chất đầu.') : '') + (saiSo ? (saiDau ? '<br>' : '') + '<b>Hệ số nhân</b> chưa đúng: ' + (m.k === 'lk' ? 'số liên kết trong phân tử × hệ số của chất.' : 'lấy theo hệ số trong phương trình.') : ''), null, 'Chỉnh lại'); }
+      am('sai'); c.hong(); m.hang.forEach((v, j) => { dau[j] = m.dau[j]; v.forEach((x, i) => n[j][i] = x[2]); }); xong = true; c.ghiSai(m.de, 'ΔrH = ' + m.kqv + ' kJ', m.g.replace(/\*\*/g, '')); ve();
+      c.giai(false, '✘ ΔrH = ' + m.kqv + ' kJ', viet(m.g), () => hoi(0));
+    }
+    function hoi(d0) {   // bước 2: toả hay thu nhiệt
+      const h = $('#en').querySelector('.hang');
+      h.innerHTML = '<p style="width:100%;text-align:center;margin:0;font-weight:900">Phản ứng này toả nhiệt hay thu nhiệt?</p><button class="nut" data-t="-1" style="background:#d9580f">🔥 Toả nhiệt</button><button class="nut" data-t="1" style="background:#1d6fb8">❄️ Thu nhiệt</button>';
+      document.querySelectorAll('.en .dong button,.dauc button').forEach(b => b.disabled = true);
+      $('#en').scrollTop = 1e5;
+      h.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const ok = +b.dataset.t === Math.sign(m.kq); k++; if (ok) d0 += 0.2; diemV += d0;
+        if (ok) { am('dung'); c.cong(5, false); c.giai(true, `✔ ΔrH = ${m.kqv} kJ ${m.kq < 0 ? '< 0: toả nhiệt' : '> 0: thu nhiệt'}`, viet(m.g), muc); }
+        else { am('sai'); rungMay(80); c.hong(); c.ghiSai(m.de + ' có ΔrH = ' + m.kqv + ' kJ', m.kq < 0 ? 'toả nhiệt' : 'thu nhiệt', 'ΔrH < 0: toả nhiệt; ΔrH > 0: thu nhiệt.'); c.giai(false, `✘ ΔrH = ${m.kqv} kJ → ${m.kq < 0 ? 'toả nhiệt' : 'thu nhiệt'}`, 'ΔrH < 0: phản ứng toả nhiệt; ΔrH > 0: phản ứng thu nhiệt.<br>' + viet(m.g), muc); }
+      });
+    }
+    ve();
+  }
+  muc();
+};
+
+/* 15. NÚM ĐIỀU KHIỂN PHẢN ỨNG — muc: {de, nhan, dv, gt:[nấc], dung, kq:[máy báo ở từng nấc], v:[tốc độ 0–1], g} */
+ENG.tocdo = c => {
+  const ds = tron(c.t.muc).slice(0, c.t.so || 7); let k = 0, dung = 0;
+  c.san.innerHTML = '<div class="cuon xg td2" id="td"></div>';
+  const binh = (v, chay) => { const n = chay ? Math.round(4 + v * 20) : 0, tg = (1.9 - 1.4 * v).toFixed(2);
+    return `<svg viewBox="0 0 300 150" aria-hidden="true"><path d="M120 12h60M128 12v40L84 128q-6 14 10 14h112q16 0 10-14L172 52V12" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M109 86h82l23 42q5 12-9 12H95q-14 0-9-12Z" fill="${chay ? (v > 0.66 ? '#f59e6b' : v > 0.33 ? '#f6c667' : '#8ec5ee') : '#cfe3f3'}"/>
+      ${Array.from({ length: n }, (_, i) => `<circle class="bb" cx="${100 + (i * 37) % 100}" cy="134" r="${3 + i % 3}" fill="#fff" stroke="#0002" style="animation-duration:${tg}s;animation-delay:${(i * 0.13 % 1.6).toFixed(2)}s"/>`).join('')}
+      <g transform="translate(252,74)"><circle r="34" fill="var(--soft)" stroke="var(--line)" stroke-width="3"/><path d="M-24 8A25 25 0 1 1 24 8" fill="none" stroke="var(--vang)" stroke-width="5"/><path d="M0 4V-22" stroke="var(--sai)" stroke-width="4" stroke-linecap="round" transform="rotate(${chay ? (-95 + v * 190).toFixed(0) : -95} 0 4)"/><circle cy="4" r="5" fill="var(--ink)"/><text y="26" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mute)">tốc độ</text></g></svg>`; };
+  function muc() {
+    if (k >= ds.length) return c.ket(dung / ds.length, `Em chỉnh đúng ngay ${Math.round(dung * 10) / 10}/${ds.length} lần.`);
+    c.phu((k + 1) + '/' + ds.length);
+    const m = ds[k], n = m.gt.length; let p = Math.floor(Math.random() * n), lan = 0, khoa = false; if (p === m.dung) p = (p + 1) % n;
+    const ve = chay => {
+      const cu = $('#td').scrollTop;
+      $('#td').innerHTML = `<div class="de">${viet(m.de)}</div><div class="hinh">${binh(m.v[p], chay)}</div>
+        <div class="num"><div class="nhan">${viet(m.nhan)}</div><div class="hangn"><button data-d="-1" aria-label="Giảm" ${p <= 0 || khoa ? 'disabled' : ''}>−</button><div class="gtn"><b>${viet(m.gt[p])}</b> ${viet(m.dv)}</div><button data-d="1" aria-label="Tăng" ${p >= n - 1 || khoa ? 'disabled' : ''}>+</button></div>
+        <div class="nac">${m.gt.map((x, i) => `<button data-n="${i}" class="${i === p ? 'on' : ''}" ${khoa ? 'disabled' : ''}>${viet(x)}</button>`).join('')}</div></div>
+        <div class="hang"><button class="nut to" id="kt" ${khoa ? 'disabled' : ''}>▶ Chạy phản ứng</button></div>`;
+      $('#td').scrollTop = cu;
+      document.querySelectorAll('.td2 [data-d]').forEach(b => b.onclick = () => { p = Math.max(0, Math.min(n - 1, p + +b.dataset.d)); am('cham'); ve(); });
+      document.querySelectorAll('.td2 [data-n]').forEach(b => b.onclick = () => { p = +b.dataset.n; am('cham'); ve(); });
+      $('#kt').onclick = () => {
+        if (khoa) return; khoa = true; lan++; am('lat'); ve(true);
+        hen(() => {
+          if (p === m.dung) { dung += lan === 1 ? 1 : 0.5; am('dung'); c.cong(lan === 1 ? 10 : 5, lan === 1); k++; c.giai(true, '✔ Phản ứng chạy đúng yêu cầu!', viet(m.g), muc); }
+          else if (lan < 2) { am('sai'); rungMay(80); c.hong(); c.giai(false, '✘ Chưa đúng yêu cầu', viet(m.kq[p]), () => { khoa = false; ve(); }, 'Chỉnh lại'); }
+          else { am('sai'); c.hong(); k++; c.ghiSai(m.de, m.nhan + ': ' + m.gt[m.dung] + (m.dv ? ' ' + m.dv : ''), m.g); c.giai(false, '✘ Đáp án: ' + viet(m.gt[m.dung] + (m.dv ? ' ' + m.dv : '')), viet(m.g), muc); }
+        }, 1300);
+      };
+    };
+    ve();
+  }
+  muc();
+};
+
+/* 16. THÁM TỬ ỐNG NGHIỆM — vong: {de, chat:[…], thuoc:[[tên, [[mô tả, {m,t,b,q}] theo từng chất]]], g} */
+ENG.nhanbiet = c => {
+  const ds = tron(c.t.vong).slice(0, c.t.so || 5); let k = 0, diemV = 0;
+  c.san.innerHTML = '<div class="cuon xg nb" id="nb"></div>';
+  const ong = (kq) => { const x = kq ? kq[1] : {};
+    return `<svg viewBox="0 0 64 128" aria-hidden="true"><path d="M18 34h28v66a14 14 0 0 1-28 0Z" fill="${x.m || '#dcedf8'}"/>
+      ${x.t ? `<path d="M18 84q7-5 14 0t14 0v16a14 14 0 0 1-28 0Z" fill="${x.t}" stroke="#8a7a68" stroke-width="1"/>${[[24, 60], [38, 68], [30, 74], [41, 54], [22, 72]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.6" fill="${x.t}" stroke="#8a7a68" stroke-width=".8"/>`).join('')}` : ''}
+      ${x.b ? [[25, 0], [33, .3], [40, .6], [29, .9], [37, 1.1]].map(([a, t]) => `<circle class="bb2" cx="${a}" cy="104" r="3.4" fill="#fff" stroke="#5b8fb5" style="animation-delay:${t}s"/>`).join('') : ''}
+      ${x.q ? `<rect x="27" y="22" width="10" height="56" rx="2" fill="${x.q}" stroke="#0003"/>` : ''}
+      <path d="M14 10h36M18 10v90a14 14 0 0 0 28 0V10" fill="none" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round"/></svg>`; };
+  function vong() {
+    if (k >= ds.length) return c.ket(diemV / ds.length, `Em dán đúng nhãn ở ${Math.round(diemV * 10) / 10}/${ds.length} bài.`);
+    c.phu((k + 1) + '/' + ds.length);
+    const v = ds[k], n = v.chat.length, tt = tron(v.chat.map((_, i) => i)), nhan = tt.map(() => -1), da = [], CC = 'ABCD'; let hien = -1, chon = -1, lan = 0;
+    const ve = () => {
+      const cu = $('#nb').scrollTop;
+      $('#nb').innerHTML = `<div class="de">🔬 ${viet(v.de)}<small>Chạm thuốc thử để thử cả ${n} ống, xem hiện tượng rồi dán nhãn.</small></div>
+        <div class="thuoc">${v.thuoc.map((t, i) => `<button data-t="${i}" class="${hien === i ? 'on' : ''}">💧 ${viet(t[0])}</button>`).join('')}</div>
+        <div class="gia" style="grid-template-columns:repeat(${n},1fr)">${tt.map((ch, o) => `<button data-o="${o}" class="${chon === o ? 'on' : ''}" aria-label="Ống ${CC[o]}"><i>${CC[o]}</i>${ong(hien >= 0 ? v.thuoc[hien][1][ch] : null)}<em>${hien >= 0 ? viet(v.thuoc[hien][1][ch][0]) : 'chưa thử'}</em><b class="${nhan[o] < 0 ? 'trong' : ''}">${nhan[o] < 0 ? 'dán nhãn' : viet(v.chat[nhan[o]])}</b></button>`).join('')}</div>
+        ${chon >= 0 ? `<div class="bao" style="text-align:center">Ống <b>${CC[chon]}</b> là chất nào?</div>` : ''}
+        <div class="nhanc">${v.chat.map((x, i) => `<button data-c="${i}" class="${nhan.includes(i) ? 'dung' : ''}" ${chon < 0 ? 'disabled' : ''}>${viet(x)}</button>`).join('')}</div>
+        ${da.length ? `<table class="sotay"><tr><td>Sổ tay</td>${tt.map((_, o) => `<td>${CC[o]}</td>`).join('')}</tr>${da.map(i => `<tr><td>${viet(v.thuoc[i][0])}</td>${tt.map(ch => `<td>${viet(v.thuoc[i][1][ch][0])}</td>`).join('')}</tr>`).join('')}</table>` : ''}
+        <div class="hang"><button class="nut to" id="kt" ${nhan.includes(-1) ? 'disabled' : ''}>Nộp kết quả ✔</button></div>`;
+      $('#nb').scrollTop = cu;
+      document.querySelectorAll('.thuoc button').forEach(b => b.onclick = () => { hien = +b.dataset.t; if (!da.includes(hien)) da.push(hien); am('lat'); ve(); });
+      document.querySelectorAll('.gia button').forEach(b => b.onclick = () => { chon = chon === +b.dataset.o ? -1 : +b.dataset.o; am('cham'); ve(); });
+      document.querySelectorAll('.nhanc button').forEach(b => b.onclick = () => { if (chon < 0) return; const i = +b.dataset.c, cu2 = nhan.indexOf(i); if (cu2 >= 0) nhan[cu2] = -1; nhan[chon] = i; const tiep = nhan.indexOf(-1); chon = tiep; am('cham'); ve(); });
+      $('#kt').onclick = () => {
+        if (nhan.includes(-1)) return; lan++;
+        const sai = tt.map((ch, o) => ch !== nhan[o] ? CC[o] : '').filter(Boolean), chuaThu = !da.length;
+        if (!sai.length) { diemV += lan === 1 ? 1 : 0.5; am('dung'); c.cong(lan === 1 ? 15 : 7, lan === 1); k++; c.giai(true, chuaThu ? '✔ Đúng… nhưng em chưa thử đấy nhé!' : '✔ Dán đúng hết nhãn!', viet(v.g), vong); }
+        else if (lan < 2) { am('sai'); rungMay(80); c.hong(); c.giai(false, '✘ Còn nhãn chưa đúng', `Có ${sai.length} ống dán sai. Em xem lại sổ tay hiện tượng${da.length < v.thuoc.length ? ' và thử thêm thuốc thử còn lại' : ''} nhé.`, () => { chon = -1; ve(); }, 'Xem lại'); }
+        else { am('sai'); c.hong(); k++; diemV += (n - sai.length) / n * 0.4; c.ghiSai(v.de, v.thuoc.map(t => t[0]).join(', '), v.g); c.giai(false, '✘ Đáp án: ' + tt.map((ch, o) => CC[o] + ' là ' + viet(v.chat[ch])).join('; '), viet(v.g), vong); }
+      };
+    };
+    ve();
+  }
+  vong();
+};
+
+/* 17. LÒ PHẢN ỨNG — muc: {tr:[…], dk, ph:[sản phẩm], the:[thẻ], pt, g}: chọn đúng và đủ sản phẩm */
+ENG.sanpham = c => {
+  const ds = tron(c.t.muc).slice(0, c.t.so || 8); let k = 0, dung = 0;
+  c.san.innerHTML = '<div class="cuon xg sp" id="sp"></div>';
+  const KPU = 'Không phản ứng';
+  const lo = (tr, chay) => `<svg viewBox="0 0 300 118" aria-hidden="true"><path d="M108 8h84M116 8v34q-40 14-40 46 0 24 30 24h88q30 0 30-24 0-32-40-46V8" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M80 84q35-9 70 0t70 0q0 24-28 24h-84q-28 0-28-24Z" fill="${chay ? '#f6b26b' : '#cfe3f3'}"/>
+    ${[[110, 0], [132, .3], [154, .6], [176, .15], [195, .45]].map(([x, t]) => `<circle class="bb" cx="${x}" cy="102" r="4" fill="#fff" stroke="#0002" style="animation-duration:1.5s;animation-delay:${t}s"/>`).join('')}<text x="150" y="70" text-anchor="middle" font-size="${tr.join('').length > 8 ? 15 : 18}" font-weight="900" fill="var(--ink)">${esc(tr.join(' + '))}</text></svg>`;
+  function muc() {
+    if (k >= ds.length) return c.ket(dung / ds.length, `Em tìm đúng sản phẩm của ${Math.round(dung * 10) / 10}/${ds.length} phản ứng.`);
+    c.phu((k + 1) + '/' + ds.length);
+    const m = ds[k], the = tron(m.the.filter(x => x !== KPU)).concat([KPU]); let ch = [], lan = 0;
+    const ve = () => {
+      const cu = $('#sp').scrollTop;
+      $('#sp').innerHTML = `<div class="de"><b>${esc(m.tr.join(' + '))} → ?</b><small>Điều kiện: ${esc(m.dk)}. Chọn ĐỦ các chất sản phẩm.</small></div><div class="hinh">${lo(m.tr, ch.length)}</div>
+        <div class="thesp">${the.map((x, i) => `<button data-i="${i}" class="${ch.includes(x) ? 'on' : ''} ${x === KPU ? 'kpu' : ''}">${esc(x)}</button>`).join('')}</div>
+        <div class="hang"><button class="nut to" id="kt" ${ch.length ? '' : 'disabled'}>🔥 Cho phản ứng ✔</button></div>`;
+      $('#sp').scrollTop = cu;
+      document.querySelectorAll('.thesp button').forEach(b => b.onclick = () => { const x = the[+b.dataset.i]; if (ch.includes(x)) ch = ch.filter(y => y !== x); else ch = x === KPU ? [KPU] : ch.filter(y => y !== KPU).concat([x]); am('cham'); ve(); });
+      $('#kt').onclick = () => {
+        if (!ch.length) return; lan++;
+        const thua = ch.filter(x => !m.ph.includes(x)), thieu = m.ph.filter(x => !ch.includes(x));
+        if (!thua.length && !thieu.length) { dung += lan === 1 ? 1 : 0.5; am('dung'); c.cong(lan === 1 ? 10 : 5, lan === 1); k++; c.giai(true, '✔ ' + esc(m.pt), viet(m.g), muc); }
+        else if (lan < 2) { am('sai'); rungMay(80); c.hong(); const khongPU = m.ph[0] === KPU;
+          c.giai(false, '✘ Chưa đúng sản phẩm', khongPU || ch[0] === KPU ? 'Em xem lại: phản ứng này có xảy ra không? So sánh tính oxi hoá của các halogen.' : `${thua.length ? 'Có ' + thua.length + ' chất không được tạo thành. ' : ''}${thieu.length ? 'Còn thiếu ' + thieu.length + ' chất. ' : ''}Gợi ý: kiểm tra đủ nguyên tố ở hai vế và số oxi hoá.`, null, 'Chọn lại'); }
+        else { am('sai'); c.hong(); k++; c.ghiSai(m.tr.join(' + ') + ' (' + m.dk + ')', m.pt, m.g); c.giai(false, '✘ ' + esc(m.pt), viet(m.g), muc); }
+      };
+    };
+    ve();
+  }
+  muc();
 };
 
 /* ---------- khởi động ---------- */
