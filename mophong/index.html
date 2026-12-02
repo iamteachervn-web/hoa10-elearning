@@ -51,7 +51,7 @@ header .lv{position:absolute;right:12px;bottom:-4px;width:78px;animation:nhun 2.
 .the .ic.o-nt{flex:0 0 62px;height:66px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#fff;box-shadow:inset 0 -5px 0 #0002}
 .the .ic.o-nt b{font-size:26px;font-weight:900;color:#fff}
 .the .ic.o-nt em{font-style:normal;font-size:9.5px;font-weight:800;opacity:.9;margin-top:3px}
-.the .ic.c1{background:#d9580f}.the .ic.c2{background:#1d6fb8}.the .ic.c3{background:#7c3aed}.the .ic.c4{background:#16804f}
+.the .ic.c1{background:#d9580f}.the .ic.c2{background:#1d6fb8}.the .ic.c3{background:#7c3aed}.the .ic.c4{background:#16804f}.the .ic.c5{background:#b45309}.the .ic.c6{background:#d6336c}.the .ic.c7{background:#0e7490}
 .the .gi{flex:1;min-width:0}
 .the b{display:block;font-size:17px;line-height:1.3;font-weight:900}
 .the .m{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:2px}
@@ -120,7 +120,7 @@ svg .net{stroke:var(--net);fill:none}
 <div id="app"></div>
 <script>
 /* =========================================================================
-   MÔ PHỎNG HOÁ HỌC 10 (KNTT) — Bài 1–16 · làm 21/11/2026 cho Web Hoá 10 của cô Thơi
+   MÔ PHỎNG HOÁ HỌC 10 (KNTT) — Bài 1–23 (Bài 17–23 thêm 02/12/2026) · làm 21/11/2026 cho Web Hoá 10 của cô Thơi
    ?bai=N        : các mô phỏng của bài N (bai/bNN.js gọi MP_NAP)
    ?bai=N&mp=k   : mở thẳng mô phỏng thứ k
    Không gửi điểm, không gọi mạng. Mọi hình vẽ bằng SVG.
@@ -128,7 +128,9 @@ svg .net{stroke:var(--net);fill:none}
 const BAI = [['1','Thành phần của nguyên tử'],['2','Nguyên tố hoá học'],['3','Cấu trúc lớp vỏ electron nguyên tử'],['4','Ôn tập chương 1'],
   ['5','Cấu tạo của bảng tuần hoàn các nguyên tố hoá học'],['6','Xu hướng biến đổi một số tính chất của nguyên tử'],['7','Xu hướng biến đổi thành phần và tính chất của hợp chất'],
   ['8','Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn'],['9','Ôn tập chương 2'],['10','Quy tắc octet'],['11','Liên kết ion'],['12','Liên kết cộng hoá trị'],
-  ['13','Liên kết hydrogen và tương tác van der Waals'],['14','Ôn tập chương 3'],['15','Phản ứng oxi hoá – khử'],['16','Ôn tập chương 4']];
+  ['13','Liên kết hydrogen và tương tác van der Waals'],['14','Ôn tập chương 3'],['15','Phản ứng oxi hoá – khử'],['16','Ôn tập chương 4'],
+  ['17','Biến thiên enthalpy trong các phản ứng hoá học'],['18','Ôn tập chương 5'],['19','Tốc độ phản ứng'],['20','Ôn tập chương 6'],
+  ['21','Nhóm halogen'],['22','Hydrogen halide. Muối halide'],['23','Ôn tập chương 7']];
 const Q = new URLSearchParams(location.search), MA = Q.get('bai');
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -141,16 +143,16 @@ function daXem(id, dat) { try { const k = 'hoa10_mp_da', o = JSON.parse(localSto
 /* ---------- công thức hoá học: 'H2SO4', 'SO4^2-', 'Na^+', '2H2O' ----------
    chữ số sau chữ cái / ngoặc → chỉ số dưới; '^...' → chỉ số trên tới dấu cách hoặc hết */
 function ctHTML(s) {
-  return String(s).replace(/\^([0-9]*[+\-−]+)/g, (m, a) => '<sup>' + a.replace('-', '−') + '</sup>')
+  return String(s).replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([0-9]*[+\-−]+)/g, (m, a) => '<sup>' + a.replace('-', '−') + '</sup>')
     .replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
 }
 function ctSVG(t, s) {         // ghi công thức vào thẻ <text> bằng tspan
   t.textContent = '';
-  const re = /\^([0-9]*[+\-−]+)|([A-Za-z\)\]])(\d+)|([^\^])/g; let m, buf = '';
+  const re = /\^([0-9]*[+\-−]+)|([A-Za-z\)\]])(\d+)|_\{([^}]*)\}|\^\{([^}]*)\}|([^\^])/g; let m, buf = '';
   const day = () => { if (buf) { const x = document.createElementNS(NS, 'tspan'); x.textContent = buf; t.appendChild(x); buf = ''; } };
   const nho = (chu, len) => { day(); const x = document.createElementNS(NS, 'tspan'); x.textContent = chu; x.setAttribute('font-size', '70%'); x.setAttribute('dy', len ? '-0.45em' : '0.3em'); t.appendChild(x);
     const y = document.createElementNS(NS, 'tspan'); y.textContent = ' '; y.setAttribute('font-size', '70%'); y.setAttribute('dy', len ? '0.45em' : '-0.3em'); t.appendChild(y); };
-  while ((m = re.exec(s))) { if (m[1]) nho(m[1].replace('-', '−'), true); else if (m[2]) { buf += m[2]; nho(m[3], false); } else buf += m[4]; }
+  while ((m = re.exec(s))) { if (m[1]) nho(m[1].replace('-', '−'), true); else if (m[2]) { buf += m[2]; nho(m[3], false); } else if (m[4] !== undefined) nho(m[4], false); else if (m[5] !== undefined) nho(m[5], true); else buf += m[6]; }
   day(); return t;
 }
 
@@ -205,11 +207,12 @@ function loaiNT(Z) { // theo số e lớp ngoài cùng (SGK Bài 3) — nhóm A
 function linhVat(t) {
   return `<svg class="lv ${t}" viewBox="0 0 100 114" aria-hidden="true"><rect x="38" y="8" width="24" height="34" rx="4" fill="#eaf7fb" stroke="#2b2118" stroke-width="3"/><rect x="33" y="3" width="34" height="9" rx="4.5" fill="#d9580f" stroke="#2b2118" stroke-width="3"/><circle cx="50" cy="72" r="37" fill="#eaf7fb" stroke="#2b2118" stroke-width="3"/><path d="M15.5 74 Q30 66 50 74 T84.5 74 A35 35 0 0 1 15.5 74Z" fill="#2bb3a3"/><path d="M27 58 Q31 46 42 41" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><ellipse cx="29" cy="79" rx="6" ry="4" fill="#ff9e80" opacity=".75"/><ellipse cx="71" cy="79" rx="6" ry="4" fill="#ff9e80" opacity=".75"/><g fill="#2b2118"><circle cx="38" cy="66" r="5.2"/><circle cx="62" cy="66" r="5.2"/></g><g fill="#fff"><circle cx="39.8" cy="64.2" r="1.8"/><circle cx="63.8" cy="64.2" r="1.8"/></g><path class="mat-vui" d="M40 79 Q50 90 60 79" fill="#c23a1f" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/><path class="mat-buon" d="M41 86 Q50 78 59 86" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/><ellipse class="mat-wow" cx="50" cy="83" rx="6" ry="7.5" fill="#c23a1f" stroke="#2b2118" stroke-width="3"/></svg>`;
 }
-const CHUONG = [[1, 4, 'Cấu tạo nguyên tử'], [5, 9, 'Bảng tuần hoàn các nguyên tố hoá học'], [10, 14, 'Liên kết hoá học'], [15, 16, 'Phản ứng oxi hoá – khử']];
+const CHUONG = [[1, 4, 'Cấu tạo nguyên tử'], [5, 9, 'Bảng tuần hoàn các nguyên tố hoá học'], [10, 14, 'Liên kết hoá học'], [15, 16, 'Phản ứng oxi hoá – khử'],
+  [17, 18, 'Năng lượng hoá học'], [19, 20, 'Tốc độ phản ứng'], [21, 23, 'Nguyên tố nhóm VIIA – Halogen']];
 const chuongCua = m => Math.max(0, CHUONG.findIndex(c => +m >= c[0] && +m <= c[1]));
 function trangChu() {
   $('#app').innerHTML = `<header><div class="wrap"><div class="k">Hoá học 10 · Kết nối tri thức</div><h1>🔬 Mô phỏng Hoá học 10</h1>
-    <p>Thí nghiệm ảo và mô hình động cho Bài 1–16. Chạm, kéo, xoay để tự khám phá rồi rút ra kết luận.</p>${linhVat('wow')}</div></header>
+    <p>Thí nghiệm ảo và mô hình động cho Bài 1–23. Chạm, kéo, xoay để tự khám phá rồi rút ra kết luận.</p>${linhVat('wow')}</div></header>
     <div class="wrap">${BAI.map(([m, t], j) => { const ch = chuongCua(m);
       return `${CHUONG[ch][0] === +m ? `<div class="chuong">⚗️ Chương ${ch + 1}. ${CHUONG[ch][2]}</div>` : ''}<a class="the" href="?bai=${m}" style="animation-delay:${Math.min(j, 10) * 0.03}s"><span class="ic o-nt c${ch + 1}"><b>${m}</b><em>BÀI</em></span><span class="gi"><b>Bài ${m}. ${esc(t)}</b></span><span class="mo-nut">Mở ›</span></a>`; }).join('')}</div>`;
 }
@@ -257,7 +260,7 @@ function moMP(i) {
       ip.oninput = () => { cap(); o.fn && o.fn(+ip.value); }; cap();
       return { gt: () => +ip.value, dat(v, im) { ip.value = v; cap(); if (!im && o.fn) o.fn(+ip.value); }, el: ip };
     },
-    bao(h) { tt.innerHTML = h; },
+    bao(h) { if (h !== api._bao) { api._bao = h; tt.innerHTML = h; } },
     ket(h) {            // nút "Xem kết luận"
       const k = document.createElement('div'); k.className = 'kl'; k.innerHTML = '<button class="nut phu">💡 Xem kết luận</button><div class="nd" hidden></div>';
       dk.appendChild(k); api._ket = k; const nd = k.querySelector('.nd'); nd.innerHTML = h;
@@ -325,6 +328,86 @@ function viTriLewis(n, r) {
   const out = [];
   ben.forEach(([x, y], k) => { if (dem[k] === 1) out.push([x * r, y * r]); if (dem[k] === 2) { out.push([x * r - y * 4.5, y * r + x * 4.5]); out.push([x * r + y * 4.5, y * r - x * 4.5]); } });
   return out;
+}
+
+/* ---------- dụng cụ vẽ dùng chung Bài 17–23 (02/12/2026) ---------- */
+const soVN = (v, d) => { const t = (d === undefined ? String(v) : v.toFixed(d)).replace('-', '−'), [n, p] = t.split('.'); return n.replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + (p ? ',' + p : ''); };
+const dauSo = (v, d) => (v > 0 ? '+' : '') + soVN(v, d);
+function tronMau(c1, c2, t) { t = Math.max(0, Math.min(1, t)); const p = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)), a = p(c1), b = p(c2); return '#' + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, '0')).join(''); }
+function dongChu(a, g, x, y, ds, co, cach, at) { ds.forEach((t, i) => a.chu(g, x, y + i * (cach || 14), t, Object.assign({ 'font-size': co || 11 }, at || {}))); }
+/* trục đồ thị: o = {x,y,w,h, x0,x1,y0,y1, vx:[], vy:[], tx, ty, dx, dy} → {X(v), Y(v)} */
+function truc(a, g, o) {
+  const X = v => o.x + (v - o.x0) / (o.x1 - o.x0) * o.w, Y = v => o.y + o.h - (v - o.y0) / (o.y1 - o.y0) * o.h;
+  (o.vy || []).forEach(v => { a.s('line', { x1: o.x, x2: o.x + o.w, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1 }, g); a.chu(g, o.x - 4, Y(v) + 3.5, soVN(v, o.dy), { 'font-size': o.co || 10, 'text-anchor': 'end', class: 'mo' }); });
+  (o.vx || []).forEach(v => { a.s('line', { x1: X(v), x2: X(v), y1: o.y + o.h, y2: o.y + o.h + 3, stroke: 'var(--net2)' }, g); a.chu(g, X(v), o.y + o.h + 13, soVN(v, o.dx), { 'font-size': o.co || 10, class: 'mo' }); });
+  a.s('path', { d: `M${o.x} ${o.y - 8} L${o.x} ${o.y + o.h} L${o.x + o.w + 6} ${o.y + o.h}`, fill: 'none', stroke: 'var(--net)', 'stroke-width': 1.6 }, g);
+  if (o.tx) a.chu(g, o.x + o.w / 2, o.y + o.h + 27, o.tx, { 'font-size': 11 });
+  if (o.ty) a.chu(g, o.x - 4, o.y - 14, o.ty, { 'font-size': 11, 'text-anchor': 'start' });
+  return { X, Y };
+}
+function duongGap(a, g, T, pts, mau, w, dash) { return a.s('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + T.X(p[0]).toFixed(1) + ' ' + T.Y(p[1]).toFixed(1)).join(' '), fill: 'none', stroke: mau, 'stroke-width': w || 2.5, 'stroke-dasharray': dash, 'stroke-linejoin': 'round' }, g); }
+/* ống nghiệm: x, y góc trên trái; o.muc 0–1, o.mau, o.op */
+function ongNghiem(a, g, x, y, w, h, o) {
+  o = o || {}; const r = w / 2, muc = o.muc || 0;
+  if (muc > 0) { const yl = y + h * (1 - muc);
+    a.s('path', { d: `M${x + 2} ${yl} L${x + 2} ${y + h - r} A${r - 2} ${r - 2} 0 0 0 ${x + w - 2} ${y + h - r} L${x + w - 2} ${yl} Z`, fill: o.mau || '#dbeafe', opacity: o.op === undefined ? .9 : o.op }, g);
+    a.s('ellipse', { cx: x + r, cy: yl, rx: r - 2, ry: 3, fill: '#fff', opacity: .45 }, g); }
+  a.s('path', { d: `M${x} ${y} L${x} ${y + h - r} A${r} ${r} 0 0 0 ${x + w} ${y + h - r} L${x + w} ${y}`, fill: 'none', stroke: 'var(--kinhvien)', 'stroke-width': 2.4 }, g);
+  a.s('rect', { x: x - 3, y: y - 3, width: w + 6, height: 5, rx: 2.5, fill: 'none', stroke: 'var(--kinhvien)', 'stroke-width': 2 }, g);
+  a.s('line', { x1: x + 6, x2: x + 6, y1: y + 12, y2: y + h - r - 6, stroke: '#fff', 'stroke-width': 2.5, opacity: .5, 'stroke-linecap': 'round' }, g);
+}
+/* bình tam giác: tâm cx, y đỉnh; rộng đáy w, cao h */
+function binhTG(a, g, cx, y, w, h, o) {
+  o = o || {}; const n = w * .17, yc = y + h * .3, d = `M${cx - n} ${y} L${cx - n} ${yc} L${cx - w / 2 + 3} ${y + h - 8} Q${cx - w / 2} ${y + h} ${cx - w / 2 + 10} ${y + h} L${cx + w / 2 - 10} ${y + h} Q${cx + w / 2} ${y + h} ${cx + w / 2 - 3} ${y + h - 8} L${cx + n} ${yc} L${cx + n} ${y}`;
+  if (o.khi) a.s('path', { d: d + 'Z', fill: o.khi, opacity: o.khiOp === undefined ? .55 : o.khiOp }, g);
+  if (o.muc) { const H = h * .7, hh = H * o.muc, yl = y + h - hh, rl = n + (w / 2 - n) * (1 - hh / H);
+    a.s('path', { d: `M${cx - rl + 1} ${yl} L${cx - w / 2 + 4} ${y + h - 8} Q${cx - w / 2 + 2} ${y + h - 1} ${cx - w / 2 + 11} ${y + h - 1} L${cx + w / 2 - 11} ${y + h - 1} Q${cx + w / 2 - 2} ${y + h - 1} ${cx + w / 2 - 4} ${y + h - 8} L${cx + rl - 1} ${yl} Z`, fill: o.mau || '#dbeafe', opacity: o.op === undefined ? .9 : o.op }, g);
+    a.s('ellipse', { cx, cy: yl, rx: rl - 1, ry: 3.5, fill: '#fff', opacity: .4 }, g); }
+  a.s('path', { d, fill: 'none', stroke: 'var(--kinhvien)', 'stroke-width': 2.6 }, g);
+  a.s('rect', { x: cx - n - 3, y: y - 3, width: 2 * n + 6, height: 5, rx: 2.5, fill: 'var(--kinh)', stroke: 'var(--kinhvien)', 'stroke-width': 1.6 }, g);
+}
+function cocTT(a, g, x, y, w, h, o) {
+  o = o || {};
+  if (o.muc) { const yl = y + h * (1 - o.muc); a.s('rect', { x: x + 2, y: yl, width: w - 4, height: h * o.muc - 2, rx: 5, fill: o.mau || '#dbeafe', opacity: o.op === undefined ? .9 : o.op }, g); a.s('ellipse', { cx: x + w / 2, cy: yl, rx: w / 2 - 2, ry: 4, fill: '#fff', opacity: .45 }, g); }
+  a.s('path', { d: `M${x - 5} ${y - 4} Q${x} ${y} ${x} ${y + 6} L${x} ${y + h - 10} Q${x} ${y + h} ${x + 10} ${y + h} L${x + w - 10} ${y + h} Q${x + w} ${y + h} ${x + w} ${y + h - 10} L${x + w} ${y}`, fill: 'none', stroke: 'var(--kinhvien)', 'stroke-width': 2.6 }, g);
+}
+function nhietKe(a, g, x, y, h, v, mi, ma) {
+  const f = Math.max(0, Math.min(1, (v - mi) / (ma - mi)));
+  a.s('rect', { x: x - 5, y, width: 10, height: h, rx: 5, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 1.4 }, g);
+  a.s('circle', { cx: x, cy: y + h, r: 8, fill: '#dc2626', stroke: '#94a3b8', 'stroke-width': 1.4 }, g);
+  const hh = (h - 10) * (.06 + f * .94); a.s('rect', { x: x - 2, y: y + h - hh, width: 4, height: hh, fill: '#dc2626' }, g);
+  for (let i = 1; i < 10; i++) { const yy = y + h - (h - 10) * (.06 + i / 10 * .94); a.s('line', { x1: x + 1.5, x2: x + 5, y1: yy, y2: yy, stroke: '#64748b', 'stroke-width': .8 }, g); }
+}
+function denCon(a, g, x, y, tt, bat) {       // x giữa, y đáy đèn
+  if (bat) { const l = Math.sin(tt * 13) * 2;
+    a.s('path', { d: `M${x - 9} ${y - 34} Q${x - 12 + l} ${y - 52} ${x + l} ${y - 68} Q${x + 12 + l} ${y - 52} ${x + 9} ${y - 34} Z`, fill: '#f97316', opacity: .85 }, g);
+    a.s('path', { d: `M${x - 5} ${y - 34} Q${x - 6 + l} ${y - 46} ${x + l * .6} ${y - 55} Q${x + 6 + l} ${y - 46} ${x + 5} ${y - 34} Z`, fill: '#60a5fa', opacity: .9 }, g); }
+  a.s('rect', { x: x - 4, y: y - 36, width: 8, height: 10, fill: '#e5e7eb', stroke: '#6b7280' }, g); a.s('rect', { x: x - 9, y: y - 28, width: 18, height: 6, rx: 2, fill: '#9ca3af' }, g);
+  a.s('path', { d: `M${x - 10} ${y - 22} Q${x - 26} ${y - 14} ${x - 22} ${y} L${x + 22} ${y} Q${x + 26} ${y - 14} ${x + 10} ${y - 22} Z`, fill: '#c7d2fe', opacity: .8, stroke: 'var(--kinhvien)', 'stroke-width': 2 }, g);
+}
+function bongBong(a, g, x0, x1, yd, yt, n, tt, o) {
+  o = o || {}; const H = Math.max(4, yd - yt);
+  for (let i = 0; i < n; i++) { const p = ((tt * (o.toc || 40) + i * 37.7) % H), r = (o.r || 2.2) * (.7 + (i % 3) * .3);
+    a.s('circle', { cx: (x0 + ((i * 61.8) % 100) / 100 * (x1 - x0) + Math.sin(tt * 3 + i) * 1.5).toFixed(1), cy: (yd - p).toFixed(1), r, fill: o.mau || '#fff', 'fill-opacity': .65, stroke: o.vien || '#64748b', 'stroke-width': .9 }, g); }
+}
+function muiTen(a, g, x1, y1, x2, y2, mau, w) {
+  const t = Math.atan2(y2 - y1, x2 - x1), k = 7; w = w || 2.4;
+  a.s('path', { d: `M${x1} ${y1} L${x2 - 4 * Math.cos(t)} ${y2 - 4 * Math.sin(t)}`, stroke: mau, 'stroke-width': w, fill: 'none' }, g);
+  a.s('path', { d: `M${x2} ${y2} L${x2 - k * Math.cos(t - .45)} ${y2 - k * Math.sin(t - .45)} L${x2 - k * Math.cos(t + .45)} ${y2 - k * Math.sin(t + .45)} Z`, fill: mau }, g);
+}
+function cauHat(a, g, x, y, r, mau, chu, mauChu) {
+  a.s('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r, fill: mau, stroke: '#0f172a55', 'stroke-width': 1 }, g); a.s('circle', { cx: (x - r * .3).toFixed(1), cy: (y - r * .35).toFixed(1), r: r * .25, fill: '#fff', opacity: .6 }, g);
+  if (chu) a.chu(g, x, y + r * .34, chu, { 'font-size': r * (chu.length > 2 ? .72 : .95), style: 'fill:' + (mauChu || '#fff') });
+}
+function hopChu(a, g, x, y, w, h, mau, vien) { return a.s('rect', { x, y, width: w, height: h, rx: 10, fill: mau || 'var(--card)', stroke: vien || 'var(--line)', 'stroke-width': 1.6 }, g); }
+/* nhóm hạt chuyển động trong hộp W×H: k = 0 rắn, 1 lỏng, 2 khí; nh = hệ số nhanh chậm */
+function hatBaThe(n, W, H) {
+  const p = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 70, vy: (Math.random() - .5) * 70, a: Math.random() * 6 }));
+  return { p, buoc(dt, tt, k, nh) { const cot = 5, m = W / cot;
+    p.forEach((q, i) => {
+      if (k === 2) { q.x += q.vx * dt * nh; q.y += q.vy * dt * nh; if (q.x < 0) { q.x = 0; q.vx = Math.abs(q.vx); } if (q.x > W) { q.x = W; q.vx = -Math.abs(q.vx); } if (q.y < 0) { q.y = 0; q.vy = Math.abs(q.vy); } if (q.y > H) { q.y = H; q.vy = -Math.abs(q.vy); } q.a += dt; }
+      else { const c = i % cot, r = Math.floor(i / cot), bx = m * (c + .5) + (k ? Math.sin(tt * 1.3 + i * 2.1) * m * .4 : Math.sin(tt * 14 + i) * .8), by = H - 4 - r * (k ? 12 : 11) + (k ? Math.cos(tt * 1.7 + i * 1.3) * 3 : Math.cos(tt * 13 + i * 2) * .8), v = Math.min(1, dt * 4);
+        q.x += (bx - q.x) * v; q.y += (by - q.y) * v; q.a += k ? dt * .8 : (0 - q.a) * v; } }); } };
 }
 
 /* ---------- khởi động ---------- */
