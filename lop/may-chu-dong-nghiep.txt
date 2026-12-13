@@ -127,7 +127,7 @@ function xuLy(d) {
   if (viec === 'lop') return thongKeLop(String(d.lop || ''));
   if (viec === 'so') return soLuot();
   if (viec === 'ch') return chCongKhai();
-  if (viec === 'vinh') return vinhDanh(d.giao);
+  if (viec === 'vinh') return vinhDanh(d.giao, d.tuan);
   if (viec === 'dem') return demLuot(String(d.lop || ''));
   /* Các việc dưới đây KHÔNG khoá cả máy chủ nữa (24/11/2026): trước đây mọi lượt mở học liệu, nộp bài,
      xem tiến độ đều xếp một hàng — cả lớp cùng vào thì em xếp sau chờ quá 25 giây, báo «Thời gian chờ khóa».
@@ -289,20 +289,35 @@ function ngayCua(x) {                 // ô ngày của Sheet có thể là Date
   const s = String(x || ''), m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(s);
   return m ? m[3] + '-' + m[2] + '-' + m[1] : s.slice(0, 10);
 }
-function vinhDanh(giaoVao) {
+function thuHaiCua(ng) {             // 'yyyy-MM-dd' → ngày thứ Hai của tuần đó (không qua múi giờ)
+  const s = String(ng).split('-'), t = new Date(Date.UTC(+s[0], +s[1] - 1, +s[2], 12));
+  if (isNaN(t)) return '';
+  t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7);
+  return t.toISOString().slice(0, 10);
+}
+/* Xem lại tuần đã qua (01/12/2026): tuanVao = ngày thứ Hai của tuần → trả { tuan, ds } chốt tại hết Chủ nhật tuần đó
+   (điểm chăm của riêng tuần; % nhiệm vụ = bài web gửi trong giao, chỉ tính bài nộp tới hết tuần).
+   Không có tuanVao → như cũ, thêm cacTuan = các tuần trước có hoạt động, mới nhất đứng đầu. */
+function vinhDanh(giaoVao, tuanVao) {
   const giao = {};                    // { lớp: [mã bài cô đã giao có nộp kết quả] }
   Object.keys(giaoVao && typeof giaoVao === 'object' ? giaoVao : {}).slice(0, 20).forEach(function (l) {
     if (Array.isArray(giaoVao[l])) giao[chu(l, 10)] = giaoVao[l].map(function (x) { return chu(x, 60); }).filter(function (x) { return /^[a-z0-9-]+$/.test(x); }).slice(0, 300);
   });
-  const khoa = 'vinh' + bamPin('giao', JSON.stringify(giao)).slice(0, 12);
+  const tuanNay = tuanCua(new Date());
+  const tuanXem = /^\d{4}-\d{2}-\d{2}$/.test(String(tuanVao || '')) ? thuHaiCua(tuanVao) : '';
+  const xemCu = !!tuanXem && tuanXem < tuanNay, tuanTinh = xemCu ? tuanXem : tuanNay;
+  const khoa = 'vinh2' + tuanTinh + bamPin('giao', JSON.stringify(giao)).slice(0, 12) + (xemCu ? 'cu' : '');
   const c = CacheService.getScriptCache(), cu = c.get(khoa);
   if (cu) return JSON.parse(cu);
-  const tuanNay = tuanCua(new Date()), cap = { nam: {}, tuan: {} }, daBai = {};
+  const cap = { nam: {}, tuan: {} }, daBai = {}, cacTuan = {}, nhoTuan = {};
+  const tuanNgay = function (ng) { return nhoTuan[ng] || (nhoTuan[ng] = thuHaiCua(ng)); };
   const bo = function (ma) { return !ma || ma === 'khach' || /-60$/.test(ma); };
   const moi = function (k, ma) { return cap[k][ma] || (cap[k][ma] = { ma: ma, hl: 0, bai: 0, el: 0, ngay: {} }); };
   const ghi = function (ma, ng, fn) {
     fn(moi('nam', ma));
-    if (ng && tuanCua(new Date(ng + 'T12:00:00Z')) === tuanNay) fn(moi('tuan', ma));
+    const t = ng ? tuanNgay(ng) : '';
+    if (t && t < tuanNay) cacTuan[t] = 1;
+    if (t && t === tuanTinh) fn(moi('tuan', ma));
   };
   const hoc = {};                     // ma|hl -> số giây đã học (cộng dồn); đạt ngưỡng thì tính vào ngày đạt
   bang('HoatDong').forEach(function (r) {
@@ -322,7 +337,7 @@ function vinhDanh(giaoVao) {
     if (!b) return;
     (daBai[ma] = daBai[ma] || {});
     if (daBai[ma][b]) return;        // nộp lại cùng bài: chỉ tính lần đầu
-    daBai[ma][b] = 1;
+    daBai[ma][b] = (ng && tuanNgay(ng)) || '0';   // tuần nộp lần đầu
     ghi(ma, ng, function (x) { if (/-elearning-/.test(b)) x.el++; else x.bai++; });
   });
   const xep = function (m) {
@@ -330,15 +345,20 @@ function vinhDanh(giaoVao) {
       const x = m[ma], ds = Object.keys(x.ngay), lop = ma.replace(/-\d+$/, ''), g = giao[lop] || [];
       let phut = 0, dPhut = 0;
       ds.forEach(function (d) { const p = Math.min(VD_DIEM.tranPhut, x.ngay[d] / 60); phut += p; dPhut += Math.floor(p / 10) * VD_DIEM.phut10; });
-      const nvXong = g.filter(function (b) { return daBai[ma] && daBai[ma][b]; }).length;
+      const nvXong = g.filter(function (b) { return daBai[ma] && daBai[ma][b] && daBai[ma][b] <= tuanTinh; }).length;
       return { ma: ma, lop: lop, diem: x.hl * VD_DIEM.hl + x.bai * VD_DIEM.bai + x.el * VD_DIEM.el + ds.length * VD_DIEM.ngay + dPhut,
         hl: x.hl, bai: x.bai, el: x.el, ngay: ds.length, phut: Math.round(phut),
         nv: g.length ? Math.round(nvXong / g.length * 100) : null, nvXong: nvXong, nvSo: g.length };
     }).filter(function (x) { return x.diem > 0; })
       .sort(function (a, b) { return (b.nv == null ? -1 : b.nv) - (a.nv == null ? -1 : a.nv) || b.diem - a.diem || b.ngay - a.ngay || (a.ma < b.ma ? -1 : 1); });   // % nhiệm vụ trước, cùng % thì điểm chăm (sếp chốt 27/11/2026)
   };
-  const out = { ok: true, tuan: tuanNay, nam: xep(cap.nam), tuanNay: xep(cap.tuan), cach: VD_DIEM, nguong: NGUONG_HOC, capNhat: luc() };
-  c.put(khoa, JSON.stringify(out), 300);
+  if (xemCu) {
+    const cu2 = { ok: true, tuan: tuanXem, ds: xep(cap.tuan), capNhat: luc() };
+    try { c.put(khoa, JSON.stringify(cu2), 21600); } catch (e) {}   // tuần đã qua không đổi nữa → nhớ 6 giờ
+    return cu2;
+  }
+  const out = { ok: true, tuan: tuanNay, cacTuan: Object.keys(cacTuan).sort().reverse(), nam: xep(cap.nam), tuanNay: xep(cap.tuan), cach: VD_DIEM, nguong: NGUONG_HOC, capNhat: luc() };
+  try { c.put(khoa, JSON.stringify(out), 300); } catch (e) {}   // quá 100 KB thì thôi nhớ, vẫn trả kết quả
   return out;
 }
 

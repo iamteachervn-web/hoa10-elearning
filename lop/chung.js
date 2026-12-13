@@ -21,7 +21,10 @@ function moChoEm(ksMa) {
   const k = typeof KHAO_SAT === 'object' ? KHAO_SAT[ksMa] : null;
   if (!k || !k.mo) return false;
   if (tuDo(ksMa)) return true;   // chương HS tự do làm (CHUONG_TU_DO trong cai-dat.js)
-  if (!(k.haiBac && k.loai === 'sau')) return true;
+  if (!(k.haiBac && k.loai === 'sau')) {   // bài thường: mở luôn; có hẹn giờ (MO_LUC) thì chỉ mở cho lớp có giờ và đã tới giờ
+    if (!(typeof MO_LUC === 'object' && MO_LUC[ksMa])) return true;
+    const g = moLucCua(ksMa); return !!g && Date.now() >= Date.parse(g);
+  }
   const gioMo = moLucCua(ksMa); if (gioMo && Date.now() >= Date.parse(gioMo)) return true;   // hẹn giờ mở khoá
   const hs = hsLay(); if (!hs) return false;
   const lop = lopCua(hs.ma), giao = [].concat(typeof GIAO_TRUOC === 'object' ? GIAO_TRUOC[lop] || [] : [], typeof NHIEM_VU === 'object' ? NHIEM_VU[lop] || [] : []);
@@ -67,8 +70,26 @@ const laThu = ma => typeof STT_THU !== 'undefined' && +String(ma || '').split('-
   });
 })();
 
+/* Các tuần TRƯỚC đã giao cho một lớp, mới nhất đứng đầu: [{ten, ngan, ds: [học liệu]}] (01/12/2026).
+   Bản đồng nghiệp không lưu từng tuần → gộp thành một nhóm «Các tuần trước». */
+function tuanTruoc(lop) {
+  const tu = typeof TUAN_CU === 'object' ? TUAN_CU : [], lay = ids => ids.map(timHL).filter(h => h && !h.an);
+  const ngay = n => n.slice(8, 10) + '/' + n.slice(5, 7);
+  const ra = tu.map(t => ({ ten: t.tuan, ngan: ngay(t.tu) + ' – ' + ngay(t.den), ds: lay(t[lop] || []) }));
+  const da = new Set([].concat(...tu.map(t => t[lop] || [])));
+  const du = (typeof GIAO_TRUOC === 'object' && GIAO_TRUOC[lop] || []).filter(id => !da.has(id));
+  if (du.length) ra.push({ ten: 'Các tuần trước', ngan: '', ds: lay(du) });
+  return ra.filter(t => t.ds.length);
+}
+/* Việc có nộp kết quả của các tuần trước mà em chưa nộp (t = trả lời của việc «toi»); việc giao lại tuần này không tính là cũ */
+function viecCuThieu(lop, t) {
+  const nay = NHIEM_VU[lop] || [], ds = [...new Set([].concat(...tuanTruoc(lop).map(x => x.ds)))];
+  return ds.filter(h => (h.ks || h.luyen || h.muc === 'elearning') && !nay.includes(h.id) && !t.bai[h.ks || h.id]);
+}
+
 /* gọi máy chủ Google Sheet của cô */
 async function goi(viec, d) {
+  if (viec === 'nop') kho.del('hoa10_nhac');   // vừa nộp bài → dòng nhắc ở trang chủ tính lại
   if (!MAY_CHU) throw new Error('Cô chưa nối máy chủ — kết quả chưa lưu được.');
   const r = await fetch(MAY_CHU, { method: 'POST', body: JSON.stringify(Object.assign({ viec }, d || {})) });
   const j = await r.json();

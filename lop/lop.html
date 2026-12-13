@@ -34,6 +34,12 @@
 .vd-ds .d small{display:block;font-size:11px;color:var(--mute);font-weight:700}
 .vd-ds li.em,.vd-buc .bac.em{border-color:var(--pri);background:var(--pri2)}
 .vd-em{margin-top:12px}
+.vd-tuan{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%}
+.vd-tuan[hidden]{display:none}
+.vd-tuan select{font:inherit;font-weight:800;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 12px;min-height:44px;max-width:100%}
+.vd-tuan.on select{border-color:var(--pri);background:var(--pri2)}
+.vd-tuan button{min-width:44px;min-height:44px}
+.vd-tuan button:disabled{opacity:.35;cursor:default}
 .vd-lop{margin:0 0 12px}
 .vd-chua{margin-top:12px;font-size:14px;line-height:2}
 .vd-chua span{display:inline-block;background:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:0 9px;margin:0 4px 0 0;font-weight:700;color:var(--mute);line-height:1.7}
@@ -56,7 +62,12 @@ details.vd-cach ul{margin:6px 0 0;padding-left:20px}
 .ht-nhom{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:900;text-transform:uppercase;letter-spacing:.3px}
 .ht-canh{margin:0 0 14px;font-size:15px}
 .ht-canh a{font-weight:900;color:var(--pri);white-space:nowrap}
-#eHT{scroll-margin-top:80px}
+#eHT,#eBu,#eTuanCu{scroll-margin-top:80px}
+/* xem lại các tuần trước (01/12/2026) */
+details.tc{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0;background:var(--card)}
+details.tc summary{cursor:pointer;font-weight:800;line-height:1.5}
+details.tc summary .pt{float:right;margin-left:8px;font-weight:900;font-variant-numeric:tabular-nums}
+#khuEm .nv.thieu .tick{color:#b45309;border-color:#f59e0b}
 .ht-bu .nv .cu{font-size:11.5px;font-weight:800;color:#b45309;background:#fef3c7;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 @media (max-width:480px){.ht-ch{grid-template-columns:minmax(0,1fr) 90px 54px;font-size:13.5px}}
 </style>
@@ -71,10 +82,10 @@ details.vd-cach ul{margin:6px 0 0;padding-left:20px}
     <h2 class="tieu">🏆 Bảng vinh danh — Top 20 bạn chăm học</h2>
     <p class="phu">Xếp trước hết theo <b>% nhiệm vụ cô giao đã hoàn thành</b> — % càng cao đứng càng trên; cùng % thì ai có <b>điểm chăm</b> cao hơn đứng trên. Không xét điểm bài làm. Bảng chỉ hiện mã lớp – số thứ tự, không có tên. <span id="vdCapNhat"></span></p>
     <div class="khung">
-      <div class="vd-dau"><span class="chips" id="vdKy"></span><span class="chips" id="vdLop"></span></div>
+      <div class="vd-dau"><span class="chips" id="vdKy"></span><span class="vd-tuan" id="vdTuan" hidden></span><span class="chips" id="vdLop"></span></div>
       <div id="vdNoi"><div class="rong">Đang tải bảng vinh danh…</div></div>
       <details class="vd-cach"><summary>Cách tính điểm chăm</summary><ul id="vdCach"></ul>
-        <p class="ghi">Mở lại một học liệu, nộp lại một bài nhiều lần chỉ tính một lần. Bảng «Tuần này» tính lại từ thứ Hai hằng tuần nên bạn nào cũng có cơ hội.</p></details>
+        <p class="ghi">Mở lại một học liệu, nộp lại một bài nhiều lần chỉ tính một lần. Bảng «Tuần này» tính lại từ thứ Hai hằng tuần nên bạn nào cũng có cơ hội. «Tuần đã qua» là thứ tự chốt lúc hết Chủ nhật tuần đó: điểm chăm của riêng tuần ấy và % nhiệm vụ đã giao, đã nộp tới lúc đó — bài nộp bù về sau không làm đổi bảng cũ.</p></details>
     </div>
   </section>
   <section>
@@ -164,11 +175,14 @@ function veHT(t) {
   ds.forEach(h => { const c = (timBai(String(h.bai)) || {}).ch; (m[c] = m[c] || []).push(h); });
   const xong = ds.filter(h => xongEm(h, t)).length, p = Math.round(xong / ds.length * 100);
   const mau = v => v >= 80 ? 'var(--dung)' : v >= 50 ? 'var(--acc)' : 'var(--sai)';
-  const thieu = ds.filter(h => !xongEm(h, t)), thieuCu = thieu.filter(h => !nay.includes(h.id));
+  const thieu = ds.filter(h => !xongEm(h, t)), thieuCu = viecCuThieu(LOP, t), thieuNay = thieu.filter(h => nay.includes(h.id));
+  const tuanCua = h => { const x = tuanTruoc(LOP).find(w => w.ds.includes(h)); return x && x.ngan ? 'tuần ' + x.ngan : 'tuần trước'; };
+  const dsBu = (ten, nhom, cu) => nhom.length ? `<div class="ht-bu"><h3 style="margin:8px 0 2px;font-size:16px">${ten}</h3>${nhom.map(h =>
+    `<a class="nv" href="${encodeURI(linkHL(h))}" data-id="${h.id}"><span class="tick">!</span><span>${MUC[h.muc].icon} ${hoa(h.ten)}${cu ? `<span class="cu">${tuanCua(h)}</span>` : ''}</span></a>`).join('')}</div>` : '';
   // CẢNH BÁO: việc các tuần trước chưa xong — vẫn nhắc ở đầu khu của em cho tới khi làm bù đủ (sếp dặn 27/11/2026)
   const canh = $('#eCanh');
   if (canh) canh.innerHTML = thieuCu.length ? `<div class="bao vang ht-canh">⚠️ <b>Em còn ${thieuCu.length} việc của tuần trước chưa hoàn thành</b>: ${thieuCu.slice(0, 3).map(h => hoa(h.ten)).join(' · ')}${thieuCu.length > 3 ? '…' : ''}.
-    <a href="#eHT">Xem và làm bù ngay →</a></div>` : '';
+    <a href="#eBu">Làm bù ngay →</a> · <a href="#eTuanCu">Xem lại các tuần trước</a></div>` : '';
   // % theo từng phần nhiệm vụ
   const PHAN = [['ks', '✍️ Khảo sát chương'], ['el', '🎓 E-learning (học hết bài)'], ['cd', '🧭 Câu hỏi trước – sau tiết'], ['luyen', '📝 Luyện dạng + 15 phút']];
   const phanCua = h => h.luyen ? 'luyen' : h.ks ? (KHAO_SAT[h.ks] && KHAO_SAT[h.ks].haiBac ? 'cd' : 'ks') : 'el';
@@ -185,9 +199,26 @@ function veHT(t) {
       .map(([ten, nhom]) => nhom.length ? dong(ten, nhom) : '').join('')}` : ''}
     <h4 class="ht-nhom">Theo chương</h4>
     ${Object.keys(m).sort((a, b) => a - b).map(c => dong(CHUONG[c] || 'Khác', m[c])).join('')}
-    ${thieu.length ? `<div class="ht-bu"><h3 style="margin:8px 0 2px;font-size:16px">🧩 Việc em cần làm bù</h3>${thieu.map(h =>
-      `<a class="nv" href="${encodeURI(linkHL(h))}" data-id="${h.id}"><span class="tick">!</span><span>${MUC[h.muc].icon} ${hoa(h.ten)}${nay.includes(h.id) ? '' : '<span class="cu">tuần trước</span>'}</span></a>`).join('')}</div>` : ''}
+    <div id="eBu">${dsBu('🧩 Việc tuần trước em cần làm bù', thieuCu, true)}${dsBu('📅 Việc tuần này em chưa làm', thieuNay, false)}</div>
     <p class="ghi" style="margin-top:8px">Tính trên các bài có nộp kết quả: khảo sát, câu hỏi trước – sau tiết, e-learning (học hết bài), luyện dạng + 15 phút. Nộp xong là tính, không xét điểm. Số liệu theo máy chủ, có thể chậm vài phút.</p>`;
+}
+
+/* ---------- xem lại thông báo nhiệm vụ các tuần trước (01/12/2026) ----------
+   Mỗi tuần một thẻ: ngày, đủ nhiệm vụ theo đúng thứ tự cô giao, ✓ đã làm / ! còn thiếu, % của tuần. Hiện cả khi máy chủ chậm. */
+function khungTuanCu() {
+  const ds = tuanTruoc(LOP); if (!ds.length) return '';
+  return `<div class="khung" style="margin-top:14px" id="eTuanCu"><h3>📚 Xem lại các tuần trước</h3>
+    <p class="ghi">Chạm vào một tuần để xem lại nhiệm vụ cô đã giao. Việc còn thiếu (dấu !) bấm vào là làm bù được.</p>
+    ${ds.map((w, i) => `<details class="tc" data-i="${i}"${i ? '' : ' open'}><summary><span class="pt"></span>🗓️ ${esc(w.ten)}</summary>
+      ${w.ds.map(h => `<a class="nv" href="${encodeURI(linkHL(h))}" data-id="${h.id}"><span class="tick"></span><span>${MUC[h.muc].icon} ${hoa(h.ten)}</span></a>`).join('')}</details>`).join('')}</div>`;
+}
+function veTuanCu(t) {
+  tuanTruoc(LOP).forEach((w, i) => {
+    const the = $(`#eTuanCu details[data-i="${i}"]`); if (!the) return;
+    const tinh = w.ds.filter(coKQ), x = tinh.filter(h => xongEm(h, t)).length, p = tinh.length ? Math.round(x / tinh.length * 100) : null;
+    if (p != null) { const o = the.querySelector('.pt'); o.textContent = `${p}% · ${x}/${tinh.length}`; o.style.color = p >= 80 ? 'var(--dung)' : p >= 50 ? 'var(--acc)' : 'var(--sai)'; }
+    the.querySelectorAll('.nv').forEach(a => { const h = timHL(a.dataset.id); if (coKQ(h) && !xongEm(h, t)) { a.classList.add('thieu'); a.querySelector('.tick').textContent = '!'; } else if (a.classList.contains('xong')) a.querySelector('.tick').textContent = '✓'; });
+  });
 }
 
 /* ---------- khu của em ---------- */
@@ -204,8 +235,9 @@ async function veEm() {
       <div class="so-to"><div class="o"><b id="eTuan">…</b><span>lượt học tuần này</span></div><div class="o"><b id="ePhut">…</b><span>phút đã học</span></div><div class="o"><b id="eHL">…</b><span>học liệu đã mở</span></div></div>
       <h3 style="margin-top:16px">📈 Khảo sát của em</h3><div id="eKS" class="ghi">Đang tải…</div></div>
     <div class="khung"><h3>🎯 Nhiệm vụ tuần ${esc(NHIEM_VU.tuan || '')}</h3>
-      ${nv.length ? nv.map(h => `<a class="nv" href="${encodeURI(linkHL(h))}" data-id="${h.id}"><span class="tick">✓</span><span>${MUC[h.muc].icon} ${hoa(h.ten)}</span></a>`).join('') : '<p class="ghi">Tuần này cô chưa giao nhiệm vụ.</p>'}</div></div>
-    <div class="khung" style="margin-top:14px"><h3>📊 Em đã hoàn thành bao nhiêu?</h3><div id="eHT" class="ghi">Đang tải…</div></div>`;
+      ${nv.length ? nv.map(h => `<a class="nv" href="${encodeURI(linkHL(h))}" data-id="${h.id}"><span class="tick">✓</span><span>${MUC[h.muc].icon} ${hoa(h.ten)}</span></a>`).join('') : '<p class="ghi">Cô chưa giao nhiệm vụ tuần mới. Em xem lại và làm bù việc các tuần trước ở bên dưới nhé.</p>'}</div></div>
+    <div class="khung" style="margin-top:14px"><h3>📊 Em đã hoàn thành bao nhiêu?</h3><div id="eHT" class="ghi">Đang tải…</div></div>
+    ${khungTuanCu()}`;
   $('#thoat').onclick = () => { hsThoat(); veEm(); };
   if (!MAY_CHU) { $('#eKS').textContent = $('#eHT').textContent = 'Cô chưa nối máy chủ nên chưa có số liệu.'; ['#eTuan', '#ePhut', '#eHL'].forEach(s => $(s).textContent = '—'); return; }
   try {
@@ -213,7 +245,8 @@ async function veEm() {
     $('#eTuan').textContent = soVN(t.luotTuan); $('#ePhut').textContent = soVN(t.phut); $('#eHL').textContent = soVN(Object.keys(t.daMo).length);
     // bài có nộp kết quả: chỉ tích khi đã nộp (mở e-learning chưa học hết thì chưa tính) — cùng cách trang cô
     $$('#khuEm .nv').forEach(a => { const id = a.dataset.id, h = timHL(id); if (coKQ(h) ? xongEm(h, t) : t.daMo[id]) a.classList.add('xong'); });
-    veHT(t);
+    veHT(t); veTuanCu(t);
+    if (location.hash === '#lambu') setTimeout(() => ($('#eBu') || $('#eHT')).scrollIntoView(), 300);
     const dong = Object.keys(TEN_KS).filter(k => t.bai[k]);
     $('#eKS').innerHTML = dong.length ? dong.map(k => { const x = t.bai[k];
       return `<div style="display:grid;grid-template-columns:70px 1fr 120px;gap:8px;align-items:center;margin:6px 0"><b>${TEN_KS[k]}</b>
@@ -248,7 +281,7 @@ async function veLop() {
   } catch (e) { noi.innerHTML = `<div class="bao vang">⚠ Chưa tải được số liệu: ${esc(e.message)}</div>`; }
 }
 /* ---------- bảng vinh danh học sinh chăm chỉ (24/11/2026) ---------- */
-const VD = { ky: 'tuanNay', lop: 'khoi', du: null };
+const VD = { ky: 'tuanNay', lop: 'khoi', du: null, cu: {} };   // ky: tuanNay | nam | yyyy-mm-dd (thứ Hai của tuần đã qua); cu: nhớ các tuần đã tải
 // bài cô đã giao có nộp kết quả (như trang cô): khảo sát/chẩn đoán gửi mã ks, luyện dạng + e-learning gửi id
 function giaoVinh() {
   const g = {};
@@ -257,6 +290,30 @@ function giaoVinh() {
     g[l] = [...new Set(truoc.concat(NHIEM_VU[l] || []))].map(timHL).filter(h => h && (h.ks || h.luyen || h.muc === 'elearning')).map(h => h.ks || h.id);
   });
   return g;
+}
+// bài đã giao tính tới hết Chủ nhật của tuần có thứ Hai là t
+const hetTuan = t => Date.parse(t + 'T00:00:00+07:00') + 7 * 864e5 - 1;
+function giaoVinhTuan(t) {
+  const g = {};
+  Object.keys(SI_SO).forEach(l => {
+    const ids = typeof daGiaoToi === 'function' ? daGiaoToi(l, hetTuan(t)) : null;
+    if (ids) g[l] = ids.map(timHL).filter(h => h && (h.ks || h.luyen || h.muc === 'elearning')).map(h => h.ks || h.id);
+  });
+  return g;
+}
+function tenTuan(t) {
+  const d = n => { const x = new Date(Date.parse(t + 'T12:00:00Z') + n * 864e5); return String(x.getUTCDate()).padStart(2, '0') + '/' + String(x.getUTCMonth() + 1).padStart(2, '0'); };
+  return d(0) + ' – ' + d(6);
+}
+function veChonTuan() {                // ô chọn tuần đã qua + nút lùi / tiến
+  const o = $('#vdTuan'), ds = VD.du && VD.du.cacTuan || [], i = ds.indexOf(VD.ky);
+  o.hidden = !ds.length; if (!ds.length) return;
+  o.classList.toggle('on', i >= 0);
+  o.innerHTML = `<button class="chip" data-d="1" aria-label="Tuần trước đó" title="Tuần trước đó"${i + 1 >= ds.length ? ' disabled' : ''}>◀</button>
+    <select id="vdChon" aria-label="Xem lại tuần đã qua"><option value="">📅 Xem tuần đã qua…</option>${ds.map(t => `<option value="${esc(t)}"${t === VD.ky ? ' selected' : ''}>📅 Tuần ${tenTuan(t)}</option>`).join('')}</select>
+    <button class="chip" data-d="-1" aria-label="Tuần sau đó" title="Tuần sau đó"${i < 0 ? ' disabled' : ''}>▶</button>`;
+  $('#vdChon').onchange = e => { VD.ky = e.target.value || 'tuanNay'; veVinh(); };
+  $$('#vdTuan button').forEach(b => b.onclick = () => { const k = i + +b.dataset.d; VD.ky = k < 0 ? 'tuanNay' : ds[k] || VD.ky; veVinh(); });
 }
 const tenMa = ma => { const m = /^(.+)-(\d+)$/.exec(ma); return m ? `${m[1]} · số ${m[2]}` : ma; };
 async function veVinh() {
@@ -275,6 +332,17 @@ async function veVinh() {
       return;
     }
   }
+  veChonTuan();
+  const kyXem = VD.ky, laCu = kyXem !== 'tuanNay' && kyXem !== 'nam';
+  if (laCu && !VD.cu[kyXem]) {
+    noi.innerHTML = `<div class="rong">Đang tải bảng tuần ${tenTuan(kyXem)}…</div>`;
+    try {
+      const r = await goi('vinh', { giao: giaoVinhTuan(kyXem), tuan: kyXem });
+      if (!Array.isArray(r.ds)) throw new Error('máy chủ chưa trả bảng của tuần này');
+      VD.cu[kyXem] = r;
+    } catch (e) { if (VD.ky === kyXem) noi.innerHTML = `<div class="bao vang">⚠ Chưa tải được bảng tuần ${tenTuan(kyXem)}: ${esc(e.message)}</div>`; return; }
+    if (VD.ky !== kyXem) return;       // em đã bấm sang tuần khác trong lúc chờ
+  }
   const x = VD.du, c = x.cach || {};
   $('#vdCapNhat').textContent = 'Cập nhật ' + x.capNhat + '.';
   $('#vdCach').innerHTML = `<li><b>Thứ hạng:</b> xếp theo <b>% nhiệm vụ cô giao em đã hoàn thành</b> (nộp bài là tính) — % cao hơn đứng trên. Cùng % thì ai nhiều <b>điểm chăm</b> hơn đứng trên. Điểm chăm cộng như sau:</li><li>Mỗi học liệu khác nhau em đã <b>học thật</b> (clip xem đủ 80%, mô phỏng – trò chơi từ ${Math.round((x.nguong || {}).mophong / 60)} phút, phiếu bài tập từ ${Math.round((x.nguong || {}).phieu / 60)} phút): <b>+${c.hl}</b></li><li>Mỗi bài khác nhau em đã nộp (khảo sát, chẩn đoán, luyện dạng): <b>+${c.bai}</b></li><li>Mỗi bài e-learning em học hết: <b>+${c.el}</b></li>
@@ -282,12 +350,12 @@ async function veVinh() {
   // XẾP HẠNG (sếp chốt 27/11/2026): % nhiệm vụ hoàn thành trước, cùng % thì điểm chăm cao hơn đứng trên.
   // Máy chủ trả đủ danh sách nên xếp lại ở đây — không phải triển khai lại Apps Script.
   const nvSo = h => h.nv == null ? -1 : h.nv;
-  const ds = (x[VD.ky] || []).filter(h => VD.lop === 'khoi' || h.lop === VD.lop).map(h => Object.assign({}, h))
+  const ds = (laCu ? VD.cu[kyXem].ds : x[VD.ky] || []).filter(h => VD.lop === 'khoi' || h.lop === VD.lop).map(h => Object.assign({}, h))
     .sort((a, b) => nvSo(b) - nvSo(a) || b.diem - a.diem || b.ngay - a.ngay || (a.ma < b.ma ? -1 : 1));
   const bang2 = (a, b) => nvSo(a) === nvSo(b) && a.diem === b.diem;
   ds.forEach((h, i) => h.hang = i && bang2(ds[i - 1], h) ? ds[i - 1].hang : i + 1);   // cùng % và cùng điểm thì đồng hạng
-  const toi = hsLay(), maToi = toi && toi.ma, ky = VD.ky === 'tuanNay' ? 'tuần này' : 'cả năm học';
-  if (!ds.length) { noi.innerHTML = `<div class="rong">Chưa có bạn nào học ${ky}${VD.lop === 'khoi' ? '' : ' ở lớp ' + VD.lop}. Em hãy là người đầu tiên lên bảng nhé! 🚀</div>`; return; }
+  const toi = hsLay(), maToi = toi && toi.ma, ky = laCu ? 'tuần ' + tenTuan(kyXem) : VD.ky === 'tuanNay' ? 'tuần này' : 'cả năm học';
+  if (!ds.length) { noi.innerHTML = `<div class="rong">Chưa có bạn nào học ${ky}${VD.lop === 'khoi' ? '' : ' ở lớp ' + VD.lop}.${laCu ? '' : ' Em hãy là người đầu tiên lên bảng nhé! 🚀'}</div>`; return; }
   // Chọn một lớp = hiện THỨ TỰ CẢ LỚP (mọi bạn có hoạt động, không cắt Top 20) + số thứ tự chưa có hoạt động (sếp giao 27/11/2026)
   const caLop = VD.lop !== 'khoi';
   const top = caLop ? ds : ds.filter(h => h.hang <= 20), huy = ['🥇', '🥈', '🥉'];
@@ -305,7 +373,13 @@ async function veVinh() {
     for (let i = 1; i <= (SI_SO[VD.lop] || 0); i++) { const ma = VD.lop + '-' + String(i).padStart(2, '0'); if (!co.has(ma)) chua.push(ma); }
     if (chua.length) html += `<div class="vd-chua"><b>Chưa có hoạt động ${ky} (${chua.length} bạn):</b> ${chua.map(ma => `<span class="${ma === maToi ? 'em' : ''}">số ${ma.split('-').pop()}</span>`).join('')}</div>`;
   }
-  if (maToi && caLop && lopCua(maToi) === VD.lop) {
+  if (laCu) {                          // tuần đã qua: chỉ báo hạng của em, không nhắc làm thêm cho tuần cũ
+    if (maToi && (!caLop || lopCua(maToi) === VD.lop)) {
+      const em = ds.find(h => h.ma === maToi);
+      html += em ? `<p class="bao vd-em">${ky[0].toUpperCase() + ky.slice(1)}, em (${esc(maToi)}) đứng thứ <b>${em.hang}/${ds.length}</b> ${caLop ? 'trong lớp ' + esc(VD.lop) : 'cả khối'}${em.nv != null ? ` — ✅ ${em.nv}% nhiệm vụ, ${soVN(em.diem)} điểm chăm` : ` — ${soVN(em.diem)} điểm chăm`}.${em.hang === 1 ? ' 🎉' : ''}</p>`
+        : `<p class="bao vang vd-em">Em (${esc(maToi)}) không có hoạt động ${ky}.</p>`;
+    }
+  } else if (maToi && caLop && lopCua(maToi) === VD.lop) {
     const em = ds.find(h => h.ma === maToi);
     html += em ? `<p class="bao vd-em">Em (${esc(maToi)}) đang đứng thứ <b>${em.hang}/${ds.length}</b> trong lớp ${esc(VD.lop)} ${ky}${em.nv != null ? ` — ✅ ${em.nv}% nhiệm vụ, ${soVN(em.diem)} điểm chăm` : ''}.${em.hang > 1 ? ' Làm bù nhiệm vụ cô giao để lên hạng nhé!' : ' 🎉 Dẫn đầu lớp!'}</p>`
       : `<p class="bao vang vd-em">Em (${esc(maToi)}) chưa có hoạt động ${ky}. Mở nhiệm vụ tuần và làm bài là có tên trên bảng ngay!</p>`;

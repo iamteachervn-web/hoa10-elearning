@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Hoá 10">
 <meta name="application-name" content="Hoá 10">
 <title>Hoá học 10 – Lớp học</title>
-<meta name="description" content="E-learning, clip, bài tập, mô phỏng, trò chơi Hoá học 10 – THPT Lạng Giang số 1">
+<meta name="description" content="E-learning, clip, bài tập, mô phỏng, trò chơi Hoá học 10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chung.css">
@@ -21,7 +21,7 @@
   <div id="dayCo"></div>
   <div class="wrap">
     <div>
-      <div class="k">THPT Lạng Giang số 1 · Năm học 2026–2027</div>
+      <div class="k"><span class="tenTruong"></span>Năm học 2026–2027</div>
       <h1>Phòng thí nghiệm Hoá 10<span class="phan">Lớp học của <span class="tenGV">thầy cô</span></span></h1>
       <p>Bài giảng e-learning, clip, bài tập, mô phỏng, trò chơi — học mọi lúc trên điện thoại. Mỗi lớp có góc riêng để theo dõi mình đã tiến bộ đến đâu.</p>
       <div id="lamNgay"></div>
@@ -179,6 +179,18 @@ $('#xepHangLop').innerHTML = '<b style="font-size:15px">🏅 Xếp hạng cả l
   $$('#lamNgay a').forEach(a => a.addEventListener('click', () => ghiDaHoc(ks[0].id)));
 })();
 
+/* Nhắc việc tuần trước chưa xong, ngay trang chủ (01/12/2026). Hỏi máy chủ nhiều nhất 10 phút một lần cho đỡ tải; nộp bài xong thì hỏi lại. */
+(async function () {
+  const hs = hsLay(); if (!hs || !MAY_CHU) return;
+  const lop = lopCua(hs.ma); if (!tuanTruoc(lop).length) return;
+  let t = null; try { t = JSON.parse(kho.get('hoa10_nhac', 'null')); } catch (e) {}
+  if (!t || t.ma !== hs.ma || !(Date.now() - t.luc < 6e5)) {
+    try { const r = await goi('toi', hs); t = { ma: hs.ma, luc: Date.now(), bai: r.bai || {} }; kho.set('hoa10_nhac', JSON.stringify(t)); } catch (e) { return; }
+  }
+  const n = viecCuThieu(lop, t).length;
+  if (n) $('#lamNgay').insertAdjacentHTML('afterend', `<a class="bao vang" id="nhacCu" style="display:block;margin:12px 0;text-decoration:none;color:#2b2118;background:#fff3cd" href="lop.html?l=${encodeURIComponent(lop)}#lambu">⚠️ <b>${esc(hs.ma)}: em còn ${n} việc của tuần trước chưa hoàn thành.</b> Chạm để xem lại và làm bù →</a>`);
+})();
+
 /* Học tiếp: học liệu em mở gần nhất + học liệu mới chưa học */
 (function () {
   const gan = timHL(kho.get('hoa10_gan_nhat', '')), moiChuaHoc = hien.filter(h => moi(h.ngay) && !DA[h.id] && !(h.muc === 'clip' && !h.video)).slice(0, 2);
@@ -216,6 +228,6 @@ $('#xepHangLop').innerHTML = '<b style="font-size:15px">🏅 Xếp hạng cả l
   } catch (e) {}
 })();
 </script>
-<script>document.querySelectorAll(".tenGV").forEach(e => e.textContent = TEN_GV);</script>
+<script>document.querySelectorAll(".tenGV").forEach(e => e.textContent = TEN_GV);document.querySelectorAll(".tenTruong").forEach(e => e.textContent = TRUONG ? TRUONG + " · " : "");</script>
 </body>
 </html>

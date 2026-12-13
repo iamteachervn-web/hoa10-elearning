@@ -255,6 +255,13 @@ const HOC_LIEU = [
   { id: 'bai14-phieu-bai-tap', bai: '14', muc: 'baitap', ten: 'Phiếu bài tập Bài 14 — Ôn tập Chương 3 (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1Lsrh7rvXAcF2BB8yF3dqwQf0Of7JOZjE/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-1-16/phieu/Phieu-bai-tap-Bai-14-Hoa-10_HS.pdf', ngay: '2026-11-16', tg: '50 câu' },
   { id: 'bai15-phieu-bai-tap', bai: '15', muc: 'baitap', ten: 'Phiếu bài tập Bài 15 — Phản ứng oxi hoá – khử (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1Au7u3oWJWNN-l-VqkyZCCKESuFpu1TuL/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-1-16/phieu/Phieu-bai-tap-Bai-15-Hoa-10_HS.pdf', ngay: '2026-11-16', tg: '50 câu' },
   { id: 'bai16-phieu-bai-tap', bai: '16', muc: 'baitap', ten: 'Phiếu bài tập Bài 16 — Ôn tập Chương 4 (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/13u3Ttcj3SkOH3mngJx-pNnP9mKskNrGU/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-1-16/phieu/Phieu-bai-tap-Bai-16-Hoa-10_HS.pdf', ngay: '2026-11-16', tg: '50 câu' },
+  { id: 'bai17-phieu-bai-tap', bai: '17', muc: 'baitap', ten: 'Phiếu bài tập Bài 17 — Biến thiên enthalpy trong các phản ứng hoá học (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1zr6Yta1NMOgc8OtOWVbz183sD100yUqy/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-17-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai18-phieu-bai-tap', bai: '18', muc: 'baitap', ten: 'Phiếu bài tập Bài 18 — Ôn tập Chương 5 (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1OqGUGuqQvQHQ5b0tYZBJjoZjQGMK_Ky6/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-18-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai19-phieu-bai-tap', bai: '19', muc: 'baitap', ten: 'Phiếu bài tập Bài 19 — Tốc độ phản ứng (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1JMssLFM3Hu2QM8iDxvmHK8M3-KR4U1I7/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-19-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai20-phieu-bai-tap', bai: '20', muc: 'baitap', ten: 'Phiếu bài tập Bài 20 — Ôn tập Chương 6 (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/13onHf0TvonuOkHriRay6CkBvj5UlmK-d/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-20-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai21-phieu-bai-tap', bai: '21', muc: 'baitap', ten: 'Phiếu bài tập Bài 21 — Nhóm halogen (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1WC4VPZr9eUr3XVja3vvKpvhzFAJGJk9l/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-21-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai22-phieu-bai-tap', bai: '22', muc: 'baitap', ten: 'Phiếu bài tập Bài 22 — Hydrogen halide. Muối halide (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1EnywOVH1MvHASCrZanCKamiojs1WSkan/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-22-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
+  { id: 'bai23-phieu-bai-tap', bai: '23', muc: 'baitap', ten: 'Phiếu bài tập Bài 23 — Ôn tập Chương 7 (PDF)', mo: 'Tóm tắt lý thuyết + 30 câu nhiều lựa chọn, 10 câu đúng sai, 10 câu trả lời ngắn, trình bày như đề thi tốt nghiệp. In ra hoặc làm vào vở.', drive: 'https://drive.google.com/file/d/1R07voNU9Fa1nfQe5JZxzOUmkNVW-X72I/view', nguon: V11 + 'Phieu-bai-tap-Hoa-10-Bai-17-23/phieu/Phieu-bai-tap-Bai-23-Hoa-10_HS.pdf', ngay: '2026-12-02', tg: '50 câu' },
   { id: 'bai3-bai-tap-ve-nha', bai: '3', muc: 'baitap', ten: 'Bài tập về nhà — Bài 3', mo: '12 câu như phiếu giấy: cấu hình electron, ô orbital, kim loại/phi kim. Máy chấm từng ý, có lời giải.', nguon: WEB_CU + 'bai3-bai-tap-ve-nha.html', ngay: '2026-10-08', tg: '≈ 45 phút' },
   { id: 'bai3-50-cau-trac-nghiem', bai: '3', muc: 'baitap', ten: '50 câu trắc nghiệm chọn lọc — Bài 3', mo: '30 câu nhiều lựa chọn · 8 đúng/sai · 12 trả lời ngắn. Máy chấm, có lời giải.', nguon: WEB_CU + 'bai3-50-cau-trac-nghiem.html', ngay: '2026-10-08', tg: '≈ 60 phút' },
   { id: 'bai4-phieu-luyen-tap', bai: '4', muc: 'baitap', ten: 'Phiếu luyện tập — Ôn tập chương 1', mo: '8 câu: xếp electron, ô orbital, trả lời ngắn. Chỉ lỗi hay gặp, luyện lại câu sai.', nguon: WEB_CU + 'bai4-phieu-luyen-tap.html', ngay: '2026-10-07', tg: '≈ 15 phút' },
@@ -282,25 +289,39 @@ const HOC_LIEU = [
   { id: 'bai14-mo-phong', bai: '14', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 14 — 2 mô phỏng', mo: 'Thám tử liên kết (thử tính chất, đoán loại liên kết) · Máy tổng hợp: hai nguyên tố → loại liên kết. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-11-21', tg: '≈ 5 phút/mô phỏng' },
   { id: 'bai15-mo-phong', bai: '15', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 15 — 3 mô phỏng', mo: 'Số oxi hoá bằng cách “dồn” electron · Đinh sắt vào CuSO₄, H₂SO₄ loãng · Cân thăng bằng electron. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-11-21', tg: '≈ 5 phút/mô phỏng' },
   { id: 'bai16-mo-phong', bai: '16', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 16 — 3 mô phỏng', mo: 'Đinh sắt bị gỉ khi nào · Lò cao luyện gang · Sấm sét làm đạm cho lúa, sản xuất H₂SO₄. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-11-21', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai17-mo-phong', bai: '17', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 17 — 4 mô phỏng', mo: 'Thí nghiệm ảo toả nhiệt – thu nhiệt (nhiệt kế + đồ thị) · Sơ đồ enthalpy và phương trình nhiệt hoá học · Cầu thang nhiệt tạo thành · Phá vỡ – hình thành liên kết. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai18-mo-phong', bai: '18', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 18 — 4 mô phỏng', mo: 'Cuộc thi đun nước bằng các nhiên liệu · Kéo mức năng lượng: P đỏ – P trắng, kim cương – graphite · Tìm nhiệt tạo thành của CO, CH₄ · Bình gas dùng được mấy ngày. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai19-mo-phong', bai: '19', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 19 — 6 mô phỏng', mo: 'Tốc độ trung bình (H₂O₂) · Chữ X biến mất (nồng độ) · Va chạm hiệu quả nhìn vi mô · Mg với nước nóng (nhiệt độ) · Đá vôi đập nhỏ (bề mặt) · Xúc tác MnO₂ và năng lượng hoạt hoá. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai20-mo-phong', bai: '20', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 20 — 4 mô phỏng', mo: "Kẽm – sulfuric acid: thay đổi một điều kiện · Cầu thang Van't Hoff và chuối chín · Tốc độ tính theo chất nào cũng như nhau · Tự vẽ đồ thị thể tích O₂. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.", ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai21-mo-phong', bai: '21', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 21 — 8 mô phỏng', mo: 'Bốn halogen ở các nhiệt độ · Nguyên tử halogen, số oxi hoá của Cl · Na, Fe cháy trong Cl₂ · Halogen + hydrogen · Chlorine ẩm tẩy màu · Halogen đẩy nhau khỏi muối · Lắp bộ điều chế Cl₂ · Điện phân dung dịch NaCl. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai22-mo-phong', bai: '22', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 22 — 7 mô phỏng', mo: 'Vì sao HF sôi cao bất thường · Acid mạnh, acid yếu · 10 thí nghiệm với HCl · Khắc chữ lên thuỷ tinh bằng HF · Nhận biết ion halide bằng AgNO₃ · NaX rắn + H₂SO₄ đặc · Muối ăn: ruộng muối, kết tinh lại, nước muối sinh lí. Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
+  { id: 'bai23-mo-phong', bai: '23', muc: 'mophong', mp: true, ten: 'Mô phỏng Bài 23 — 3 mô phỏng', mo: 'Đoán xu hướng cả nhóm halogen · Thám tử năm lọ mất nhãn · Bài toán hai muối halide (câu 6 SGK). Chạm, kéo, xoay để tự khám phá; mỗi mô phỏng có kết luận và câu hỏi nhanh.', ngay: '2026-12-02', tg: '≈ 5 phút/mô phỏng' },
 
   /* ---------- TRÒ CHƠI (21/11/2026): mỗi bài 3 trò HS tự chơi trên điện thoại, không gửi điểm. Trang ở KHO_EL + choi/,
      dữ liệu soạn ở 2026-11/Tro-choi-Hoa-10-Bai-1-16/soan/ (python -X utf8 dung.py). 10 trò chơi nhóm/đối kháng cũ đã gỡ theo yêu cầu cô. ---------- */
-  { id: 'bai1-tro-choi', bai: '1', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 1 — 3 trò tự luyện', mo: 'Xưởng lắp nguyên tử · Lật thẻ ghép đôi hạt · Đúng hay sai 60 giây. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai1-tro-choi', bai: '1', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 1 — 3 trò tự luyện', mo: 'Xưởng lắp nguyên tử · Đỉnh cao Hoá học · Đúng hay sai 60 giây. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai2-tro-choi', bai: '2', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 2 — 3 trò tự luyện', mo: 'Ai về nhà nấy · Phi thuyền đồng vị · Ô chữ nguyên tố. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai3-tro-choi', bai: '3', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 3 — 3 trò tự luyện', mo: 'Điền electron vào ô orbital · Xếp hàng electron · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai4-tro-choi', bai: '4', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 4 — 3 trò tự luyện', mo: 'Xưởng nguyên tử & ion · Phi thuyền ôn chương 1 · Ô chữ chương 1. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
-  { id: 'bai5-tro-choi', bai: '5', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 5 — 3 trò tự luyện', mo: 'Truy tìm ô nguyên tố · Lật thẻ bảng tuần hoàn · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai5-tro-choi', bai: '5', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 5 — 3 trò tự luyện', mo: 'Truy tìm ô nguyên tố · Đỉnh cao Hoá học · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai6-tro-choi', bai: '6', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 6 — 3 trò tự luyện', mo: 'Xếp hàng xu hướng · Tăng hay giảm? · Phi thuyền xu hướng. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
-  { id: 'bai7-tro-choi', bai: '7', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 7 — 3 trò tự luyện', mo: 'Base hay acid? · Lật thẻ oxide – hydroxide · Thang acid – base. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai7-tro-choi', bai: '7', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 7 — 3 trò tự luyện', mo: 'Base hay acid? · Đỉnh cao Hoá học · Thang acid – base. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai8-tro-choi', bai: '8', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 8 — 3 trò tự luyện', mo: 'Thám tử tính chất · Phi thuyền định luật tuần hoàn · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai9-tro-choi', bai: '9', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 9 — 3 trò tự luyện', mo: 'Kim loại, phi kim hay khí hiếm? · Xếp hàng ôn chương 2 · Ô chữ chương 2. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
-  { id: 'bai10-tro-choi', bai: '10', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 10 — 3 trò tự luyện', mo: 'Lò octet · Lật thẻ octet · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai10-tro-choi', bai: '10', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 10 — 3 trò tự luyện', mo: 'Lò octet · Đỉnh cao Hoá học · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai11-tro-choi', bai: '11', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 11 — 3 trò tự luyện', mo: 'Ghép ion trung hoà · Săn hợp chất ion · Phi thuyền tinh thể ion. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
-  { id: 'bai12-tro-choi', bai: '12', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 12 — 3 trò tự luyện', mo: 'Phân loại liên kết theo Δχ · Lật thẻ σ – π · Thang độ bền – độ phân cực. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai12-tro-choi', bai: '12', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 12 — 3 trò tự luyện', mo: 'Phân loại liên kết theo Δχ · Đỉnh cao Hoá học · Thang độ bền – độ phân cực. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai13-tro-choi', bai: '13', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 13 — 3 trò tự luyện', mo: 'Thợ săn liên kết hydrogen · Đường đua nhiệt độ sôi · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai14-tro-choi', bai: '14', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 14 — 3 trò tự luyện', mo: 'Ô chữ liên kết hoá học · Phi thuyền ôn chương 3 · Đúng hay sai. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
-  { id: 'bai15-tro-choi', bai: '15', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 15 — 3 trò tự luyện', mo: 'Thợ săn số oxi hoá · Cân bằng electron · Oxi hoá hay khử?. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai15-tro-choi', bai: '15', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 15 — 3 trò tự luyện', mo: 'Thợ săn số oxi hoá · Cân bằng electron · Oxi hoá hay khử? Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
   { id: 'bai16-tro-choi', bai: '16', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 16 — 3 trò tự luyện', mo: 'Thử thách cân bằng · Ô chữ oxi hoá – khử · Phi thuyền ôn chương 4. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-11-21', tg: '≈ 5 phút/trò' },
+  { id: 'bai17-tro-choi', bai: '17', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 17 — 3 trò tự luyện', mo: 'Cỗ máy enthalpy · Toả nhiệt hay thu nhiệt? · Đỉnh cao Hoá học. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai18-tro-choi', bai: '18', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 18 — 3 trò tự luyện', mo: 'Cỗ máy enthalpy – thử thách · Ô chữ năng lượng · Phi thuyền ôn chương 5. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai19-tro-choi', bai: '19', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 19 — 3 trò tự luyện', mo: 'Núm điều khiển phản ứng · Nhanh hơn hay chậm hơn? · Đúng hay sai – tốc độ. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai20-tro-choi', bai: '20', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 20 — 3 trò tự luyện', mo: 'Đường đua tốc độ · Ô chữ tốc độ · Phi thuyền ôn chương 6. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai21-tro-choi', bai: '21', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 21 — 3 trò tự luyện', mo: 'Đường đua halogen · Lò phản ứng halogen · Đỉnh cao Hoá học. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai22-tro-choi', bai: '22', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 22 — 3 trò tự luyện', mo: 'Thám tử ống nghiệm · HCl gặp chất nào? · Phi thuyền hydrogen halide. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
+  { id: 'bai23-tro-choi', bai: '23', muc: 'trochoi', choi: true, ten: 'Trò chơi Bài 23 — 3 trò tự luyện', mo: 'Cân bằng phản ứng halogen · Ô chữ halogen · Đúng hay sai – chương 7. Chơi trên điện thoại, mỗi trò 3 sao, chơi lại bao nhiêu lần cũng được.', ngay: '2026-12-01', tg: '≈ 5 phút/trò' },
 
   /* ---------- POSTER & TÀI LIỆU ---------- */
   { id: 'bang-tuan-hoan-bo-tui', bai: '5', muc: 'tailieu', ten: 'Bảng tuần hoàn bỏ túi (PDF)', mo: 'In ra kẹp vở: kí hiệu, Z, nguyên tử khối, độ âm điện.', drive: 'https://drive.google.com/file/d/1xPC7nK7MsCkYh_dAwVHsNf5uyQpmQDe5/view', nguon: V11 + 'Bang tuan hoan bo tui - Hoa 10 - co Thoi.pdf', ngay: '2026-11-02' },
@@ -344,27 +365,64 @@ const HOC_LIEU = [
 ];
 
 /* =========================================================
-   NHIỆM VỤ TUẦN của từng lớp (hiện ở Góc lớp). Ghi id học liệu ở trên.
+   LỊCH NHIỆM VỤ TỪNG TUẦN (01/12/2026) — web TỰ CHUYỂN TUẦN theo ngày, không phải chép tay.
+   Giao tuần mới: thêm một khối vào cuối danh sách (tu = ngày đầu, den = ngày cuối, viết năm-tháng-ngày; id học liệu ở trên).
+   KHÔNG xoá tuần cũ: Góc lớp dùng để học sinh xem lại, làm bù và tính % hoàn thành.
+   Hết ngày «den» mà chưa có tuần mới → nhiệm vụ thành việc tuần trước, Góc lớp báo cô chưa giao tuần mới.
    ========================================================= */
+const LICH_TUAN = [
+  {
+    tu: '2026-11-20', den: '2026-11-29',
+    tuan: '20/11 – 29/11/2026 · làm lần lượt từ trên xuống, theo lời cô dặn từng tiết',
+    '10A2': ['ks-c3-dau', 'bai10-elearning-quy-tac-octet', 'cd-b10', 'bai11-elearning-lien-ket-ion', 'cd-b11-t1', 'bai10-luyen-dang', 'cd-b10-sau', 'bai12-elearning-lien-ket-cong-hoa-tri', 'cd-b12-t1', 'bai11-luyen-dang', 'cd-b11-sau', 'bai12-luyen-dang', 'cd-b12-sau'],
+    '10A3': ['ks-c3-dau', 'bai10-elearning-quy-tac-octet', 'cd-b10', 'bai11-elearning-lien-ket-ion', 'cd-b11-t1', 'bai10-luyen-dang', 'cd-b10-sau', 'bai12-elearning-lien-ket-cong-hoa-tri', 'cd-b12-t1', 'bai11-luyen-dang', 'cd-b11-sau', 'bai12-luyen-dang', 'cd-b12-sau'],
+    '10A4': ['ks-c3-dau', 'bai10-elearning-quy-tac-octet', 'cd-b10', 'bai10-luyen-dang', 'cd-b10-sau'],
+  },
+  {
+    tu: '2026-11-30', den: '2026-12-06',
+    tuan: '30/11 – 06/12/2026 · làm lần lượt từ trên xuống, theo lời cô dặn từng tiết',
+    '10A2': ['bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai13-luyen-dang', 'cd-b13-sau'],
+    '10A3': ['bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai13-luyen-dang', 'cd-b13-sau'],
+    '10A4': ['bai11-elearning-lien-ket-ion', 'cd-b11-t1', 'bai11-luyen-dang', 'cd-b11-sau'],
+  },
+  {
+    tu: '2026-12-07', den: '2026-12-13',
+    tuan: '07/12 – 13/12/2026 · làm lần lượt từ trên xuống, theo lời cô dặn từng tiết',
+    '10A2': ['bai14-elearning-on-tap-chuong-3', 'cd-b14', 'bai14-luyen-dang', 'ks-c3-cuoi'],
+    '10A3': ['bai14-elearning-on-tap-chuong-3', 'cd-b14', 'bai14-luyen-dang', 'ks-c3-cuoi'],
+    '10A4': ['bai12-elearning-lien-ket-cong-hoa-tri', 'cd-b12-t1', 'bai12-luyen-dang'],
+  },
+  {
+    tu: '2026-12-14', den: '2026-12-20',
+    tuan: 'Tuần 15 · 14/12 – 20/12/2026 · làm lần lượt từ trên xuống, theo lời cô dặn từng tiết',
+    '10A4': ['cd-b12-sau', 'bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai13-luyen-dang'],
+  },
+];
+/* Ba bảng dưới do máy điền từ LICH_TUAN — đừng sửa tay.
+   NHIEM_VU = tuần đang chạy; GIAO_TRUOC = mọi bài các tuần trước; TUAN_CU = từng tuần trước, mới nhất đứng đầu. */
 const NHIEM_VU = Object.assign({ tuan: '' }, CH.nv);   // bản đồng nghiệp: lấy từ máy chủ của thầy cô
-/* Bài ĐÃ GIAO ở các tuần trước (giữ lại khi đổi nhiệm vụ tuần mới).
-   Trang cô tính «% hoàn thành theo chương» trên: bài đã giao tuần trước + nhiệm vụ tuần này.
-   Đổi tuần: chép id của tuần cũ vào đây rồi mới sửa NHIEM_VU. */
 const GIAO_TRUOC = CH.gt || {};
-/* NHIỆM VỤ TUẦN SAU — tự đổi lúc «tu» (sếp giao 24/11/2026): tới giờ, nhiệm vụ tuần cũ chuyển vào GIAO_TRUOC, nhiệm vụ dưới đây thành tuần hiện tại.
-   10A2, 10A3: Bài 13, 14 · 10A4: Bài 11. Đổi tuần tiếp theo: chép tay theo cách cũ (tuần cũ vào GIAO_TRUOC, sửa NHIEM_VU) rồi xoá khối này. */
-const NHIEM_VU_TUAN_SAU = {
-  tu: '2026-11-30T00:00:00+07:00',
-  tuan: '30/11 – 06/12/2026 · làm lần lượt từ trên xuống, theo lời cô dặn từng tiết',
-  '10A2': ['bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai14-elearning-on-tap-chuong-3', 'cd-b14', 'bai13-luyen-dang', 'bai14-luyen-dang'],
-  '10A3': ['bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai14-elearning-on-tap-chuong-3', 'cd-b14', 'bai13-luyen-dang', 'bai14-luyen-dang'],
-  '10A4': ['bai11-elearning-lien-ket-ion', 'cd-b11-t1', 'bai11-luyen-dang'],
-};
+/* Mọi bài đã giao cho lớp tính tới thời điểm luc (mili giây) — để xem lại bảng xếp hạng tuần đã qua.
+   null = không biết (bản đồng nghiệp không có lịch tuần) → tuần cũ chỉ xếp theo điểm chăm. */
+function daGiaoToi(lop, luc) {
+  if (typeof CH !== 'undefined') return null;
+  const moc = n => Date.parse(n + 'T00:00:00+07:00');
+  const mo = id => { const m = typeof MO_LUC === 'object' ? MO_LUC[id] : null, g = m && (typeof m === 'string' ? m : m[lop]); return !g || luc >= Date.parse(g); };
+  return [...new Set([].concat(...LICH_TUAN.filter(t => moc(t.tu) <= luc).map(t => t[lop] || [])))].filter(mo);
+}
+const TUAN_CU = [];
 (function () {
-  if (typeof CH !== 'undefined' || Date.now() < Date.parse(NHIEM_VU_TUAN_SAU.tu)) return;   // bản đồng nghiệp (CH) không dùng khối này
-  Object.keys(NHIEM_VU_TUAN_SAU).filter(l => l !== 'tu' && l !== 'tuan').forEach(l => {
-    GIAO_TRUOC[l] = [...new Set((GIAO_TRUOC[l] || []).concat(NHIEM_VU[l] || []))];
-    NHIEM_VU[l] = NHIEM_VU_TUAN_SAU[l].slice();
+  if (typeof CH !== 'undefined') return;   // bản đồng nghiệp: nhiệm vụ lấy từ máy chủ của thầy cô
+  const gio = Date.now(), moc = n => Date.parse(n + 'T00:00:00+07:00');
+  // Câu «sau tiết» tính vào % hoàn thành (sếp chốt 01/12/2026) nhưng CHỈ từ giờ mở khoá của lớp (MO_LUC trong cai-dat.js):
+  // chưa tới giờ thì chưa là nhiệm vụ — không mở sớm, không kéo % xuống khi các em chưa được làm.
+  const daMo = (id, l) => { const m = typeof MO_LUC === 'object' ? MO_LUC[id] : null, g = m && (typeof m === 'string' ? m : m[l]); return !g || gio >= Date.parse(g); };
+  const lich = LICH_TUAN.slice().sort((a, b) => moc(a.tu) - moc(b.tu)).filter(t => moc(t.tu) <= gio);
+  const nay = lich.length && gio < moc(lich[lich.length - 1].den) + 864e5 ? lich.pop() : null;
+  (typeof SI_SO === 'object' ? Object.keys(SI_SO) : []).forEach(l => {   // dong-goi.js đọc tệp này không kèm cai-dat.js
+    NHIEM_VU[l] = (nay && nay[l] || []).filter(h => daMo(h, l));
+    GIAO_TRUOC[l] = [...new Set([].concat(...lich.map(t => t[l] || [])))].filter(h => daMo(h, l));
   });
-  NHIEM_VU.tuan = NHIEM_VU_TUAN_SAU.tuan;
+  NHIEM_VU.tuan = nay ? nay.tuan : '';
+  TUAN_CU.push(...lich.reverse().map(t => Object.assign({}, t, Object.fromEntries(Object.keys(t).filter(l => Array.isArray(t[l])).map(l => [l, t[l].filter(h => daMo(h, l))])))));
 })();

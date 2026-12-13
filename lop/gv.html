@@ -146,7 +146,7 @@ function ve() {
         return `<div class="cauhang" style="grid-template-columns:minmax(0,1fr) 120px 70px"><span>${MUC[h.muc].icon} ${hoa(h.ten)}</span><span class="ong"><i style="width:${q}%;background:var(--pri)"></i></span><b>${n}/${siSo}</b></div>`; }).join('')}
       <p class="ghi" style="margin-top:8px"><b>Đang làm dở (${doDang.length}):</b> ${doDang.join(', ') || '—'}</p>
       <p class="ghi" style="margin:2px 0"><b>Chưa làm việc nào (${chuaLam.length}):</b> ${chuaLam.join(', ') || '—'}</p>`;
-  }).join('') : '<p class="ghi">Lớp này chưa được giao e-learning, luyện dạng hay khảo sát nào (sửa NHIEM_VU trong du-lieu.js).</p>';
+  }).join('') : '<p class="ghi">Lớp này chưa được giao e-learning, luyện dạng hay khảo sát nào (thêm tuần vào LICH_TUAN trong du-lieu.js).</p>';
   // tỉ lệ đúng từng câu
   $('#cauLop').innerHTML = KS_DS.map(k => {
     const c = D.cau[k + '|' + lopXem]; if (!c) return '';
@@ -301,6 +301,48 @@ function giuQNS(k, r) {    // { mã QNS: 'c' | 'd' } em này đã chọn phươn
   return o;
 }
 const tyLe = (a, n) => n ? Math.round(a / n * 100) : 0;
+/* TỔNG HỢP TÁC DỤNG (sếp giao 29/11/2026): mỗi bộ «sau» × mỗi lớp (+ dòng cả các lớp), chỉ tính em làm CẢ bộ trước và bộ sau.
+   Lượt trả lời: tỉ lệ «sai mà tin chắc» và «hiểu thật» ở bộ trước so với bộ sau. Quan niệm sai: đếm mã có ở cả hai, tin chắc giảm / tăng. */
+function tacDung(kSau, lops) {
+  const KS = KHAO_SAT[kSau], dsS = [].concat(...lops.map(l => baiHB(kSau, l)));
+  const tr = {};   // mã HS → { o: [ô từng câu ở các bộ trước], q: {QNS: c|d} }
+  KS.truoc.filter(k => KHAO_SAT[k]).forEach(k => [].concat(...lops.map(l => baiHB(k, l))).forEach(r => {
+    const t = tr[r.ma] = tr[r.ma] || { o: [], q: {} };
+    t.o.push(...r.tl.map(oCua).filter(Boolean));
+    Object.entries(giuQNS(k, r)).forEach(([m, v]) => { if (t.q[m] !== 'c') t.q[m] = v; });
+  }));
+  const cung = dsS.filter(r => tr[r.ma]), nc = cung.length;
+  const oT = [].concat(...cung.map(r => tr[r.ma].o)), oS = [].concat(...cung.map(r => r.tl.map(oCua).filter(Boolean)));
+  const dem = (a, k) => tyLe(a.filter(x => x === k).length, a.length);
+  const maS = new Set(KS.cau.flatMap(c => c.ma)), maT = new Set(KS.truoc.flatMap(k => KHAO_SAT[k] ? KHAO_SAT[k].cau.flatMap(c => c.ma) : []));
+  const ma = [...maS].filter(m => m !== 'DUNG' && m !== 'X' && maT.has(m));
+  let giam = 0, tang = 0, giu = 0;
+  if (nc) ma.forEach(m => { const tc = cung.filter(r => tr[r.ma].q[m] === 'c').length, sc = cung.filter(r => giuQNS(kSau, r)[m] === 'c').length;
+    if (sc < tc) giam++; else if (sc > tc) tang++; else giu++; });
+  return { nc, nSau: dsS.length, scT: dem(oT, 'sc'), scS: dem(oS, 'sc'), dcT: dem(oT, 'dc'), dcS: dem(oS, 'dc'), soMa: ma.length, giam, tang, giu };
+}
+function veTongHopHB() {
+  const lops = Object.keys(SI_SO), bo = HB_DS.filter(k => KHAO_SAT[k].loai === 'sau' && KHAO_SAT[k].truoc && KHAO_SAT[k].truoc.length)
+    .sort((a, b) => KHAO_SAT[a].bai - KHAO_SAT[b].bai);
+  const hang = [];
+  bo.forEach(k => { const dong = lops.map(l => ({ l, t: tacDung(k, [l]) })).filter(x => x.t.nc);
+    if (!dong.length) return;
+    if (dong.length > 1) dong.push({ l: 'Cả ' + dong.length + ' lớp', t: tacDung(k, dong.map(x => x.l)), tong: true });
+    dong.forEach(x => hang.push({ k, bai: KHAO_SAT[k].bai, ...x })); });
+  const muiTen = (a, b, tot) => { const d = b - a, mau = d === 0 ? 'inherit' : (d < 0) === tot ? 'var(--sai)' : 'var(--dung)';
+    return `<td>${a}%</td><td>${b}%</td><td style="font-weight:700;color:${mau}">${d > 0 ? '+' : ''}${d}</td>`; };
+  const bang = hang.length ? `<div class="cuon" style="max-height:none"><table class="bang"><thead>
+      <tr><th class="trai" rowspan="2">Bài</th><th class="trai" rowspan="2">Lớp</th><th rowspan="2">Em làm cả trước và sau</th><th colspan="3">Sai mà tin chắc (% lượt trả lời)</th><th colspan="3">Hiểu thật — đúng · chắc (%)</th><th rowspan="2">Quan niệm sai: tin chắc giảm / giữ / tăng</th></tr>
+      <tr><th>Trước</th><th>Sau</th><th>Đổi</th><th>Trước</th><th>Sau</th><th>Đổi</th></tr></thead><tbody>
+      ${hang.map(x => `<tr${x.tong ? ' style="font-weight:700;background:var(--nen2,rgba(0,0,0,.04))"' : ''}><td class="trai">Bài ${x.bai}</td><td class="trai">${esc(x.l)}</td><td>${x.t.nc}${x.tong ? '' : '/' + SI_SO[x.l]}</td>${muiTen(x.t.scT, x.t.scS, false)}${muiTen(x.t.dcT, x.t.dcS, true)}<td><span style="color:var(--dung)">${x.t.giam}↓</span> / ${x.t.giu} / <span style="color:var(--sai)">${x.t.tang}↑</span> <span class="ghi">(${x.t.soMa} mã)</span></td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="ghi">«Đổi» tính bằng điểm phần trăm (sau − trước); ô xanh = chuyển biến tốt («sai mà tin chắc» giảm, «hiểu thật» tăng), ô đỏ = ngược lại. Chỉ tính những em làm cả bộ trước tiết và bộ sau tiết của bài; bài có nhiều tiết thì gộp các bộ trước tiết. Áp dụng mốc giờ cô đã đặt ở từng bộ. Thống kê mô tả, không có lớp đối chứng.</p>
+      <button class="nut phu" id="csvTH">⬇ CSV bảng tổng hợp</button>`
+    : '<p class="ghi">Chưa có bài nào mà học sinh làm cả bộ trước tiết và bộ sau tiết. Bảng sẽ hiện khi các em làm xong bộ «⏩ Sau».</p>';
+  return { html: `<details class="khung" open style="margin:8px 0 14px"><summary style="cursor:pointer"><h3 style="display:inline">📊 Tổng hợp tác dụng câu chẩn đoán — các bài đã dạy</h3></summary>${bang}</details>`,
+    csv: () => taiCSV('web-hoa10-tong-hop-tac-dung-hai-bac.csv', [['Bài', 'Lớp', 'Em làm cả hai', 'Sĩ số', 'Sai·chắc trước %', 'Sai·chắc sau %', 'Đổi', 'Hiểu thật trước %', 'Hiểu thật sau %', 'Đổi', 'QNS tin chắc giảm', 'giữ', 'tăng', 'Số mã so được'],
+      ...hang.map(x => [x.bai, x.l, x.t.nc, x.tong ? '' : SI_SO[x.l], x.t.scT, x.t.scS, x.t.scS - x.t.scT, x.t.dcT, x.t.dcS, x.t.dcS - x.t.dcT, x.t.giam, x.t.giu, x.t.tang, x.t.soMa])]) };
+}
 function veHaiBac(tab) {
   if (!HB_DS.length) { $('#noi').innerHTML = tab + '<div class="khung"><p class="ghi">Chưa có bộ câu hai bậc nào.</p></div>'; return; }
   const coBai = k => baiHB(k, lopXem).length;
@@ -362,7 +404,9 @@ function veHaiBac(tab) {
         <button class="nut phu" id="csvHB">⬇ CSV từng em (bộ này)</button></div>
       <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px">${tungCau}</div>`;
   }
-  $('#noi').innerHTML = tab + chon + than;
+  const th = veTongHopHB();
+  $('#noi').innerHTML = tab + th.html + chon + than;
+  if ($('#csvTH')) $('#csvTH').onclick = th.csv;
   $$('.chip[data-che]').forEach(b => b.onclick = () => { che = b.dataset.che; ve(); });
   $$('.chip[data-l]').forEach(b => b.onclick = () => { lopXem = b.dataset.l; ve(); });
   $$('.chip[data-hb]').forEach(b => b.onclick = () => { hbBo = b.dataset.hb; ve(); });

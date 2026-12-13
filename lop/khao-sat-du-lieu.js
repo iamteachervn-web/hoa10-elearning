@@ -181,7 +181,7 @@ const KHAO_SAT = {
       giai: '2 liên kết đơn C–H là 2σ; liên kết ba C≡C gồm 1σ và 2π → tổng 3σ, 2π (SGK tr.63).' },
   ] },
 
-'c3-cuoi': { ten: 'Khảo sát CUỐI Chương 3 — Liên kết hoá học', chuong: 3, mo: false, phut: 15,
+'c3-cuoi': { ten: 'Khảo sát CUỐI Chương 3 — Liên kết hoá học', chuong: 3, mo: true, phut: 15,
   loiDan: 'Làm sau khi học xong Bài 14. Ôn tập chương 3. Làm một mình, không xem sách — để em và cô thấy em đã tiến bộ đến đâu.',
   cau: [
     { muc: 'B', de: 'Nguyên tử Cl (nhóm VIIA) có bao nhiêu electron hoá trị?',
