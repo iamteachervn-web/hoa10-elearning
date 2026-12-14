@@ -223,7 +223,9 @@ function hopVao(noi, xong, lopSan) {
     <input class="o" id="vPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="VD 2580">
     <div class="loi" id="vLoi"></div>
     <button class="nut" id="vNut" style="margin-top:6px;width:100%">Vào lớp</button></div>`;
-  const veSo = () => { const n = SI_SO[$('#vLop').value]; $('#vSo').innerHTML = Array.from({ length: n }, (_, i) => `<option>${String(i + 1).padStart(2, '0')}</option>`).join(''); };
+  /* 14/12/2026: thêm số STT_THU (60) cuối danh sách để cô vào tài khoản thử bằng hộp này */
+  const veSo = () => { const n = SI_SO[$('#vLop').value]; $('#vSo').innerHTML = Array.from({ length: n }, (_, i) => `<option>${String(i + 1).padStart(2, '0')}</option>`).join('')
+    + (typeof STT_THU !== 'undefined' && STT_THU > n ? `<option value="${STT_THU}">${STT_THU} · tài khoản thử của cô</option>` : ''); };
   $('#vLop').onchange = veSo; veSo();
   $('#vNut').onclick = async () => {
     const hs = { ma: $('#vLop').value + '-' + $('#vSo').value, pin: $('#vPin').value.trim() };
