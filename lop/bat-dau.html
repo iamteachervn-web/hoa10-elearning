@@ -44,7 +44,7 @@
   <div class="khung buoc" style="margin:14px 0"><h3>Dán địa chỉ máy chủ</h3>
     <input class="o" id="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
     <button class="nut" id="kiem" style="margin-top:8px">🔌 Nối máy chủ</button>
-    <div class="ghi" id="kiemKq" style="margin-top:6px"></div>
+    <div class="ghi" id="kiemKq" style="margin-top:6px;white-space:pre-line"></div>
   </div>
 
   <div class="khung buoc" style="margin:14px 0" id="b3" hidden><h3>Mật khẩu, tên, lớp</h3>
@@ -79,9 +79,19 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let maMoi = MA_GV, ch = null;
 const diaChi = id => 'https://script.google.com/macros/s/' + id + '/exec';
-const layMa = u => (/\/s\/([\w-]{20,120})\/(?:exec|dev)/.exec(u || '') || [])[1] || '';
+const layMa = u => (/\/s\/([\w-]{20,120})\/exec/.exec(u || '') || [])[1] || '';
 async function hoi(id, d) {
-  const r = await fetch(diaChi(id), { method: 'POST', body: JSON.stringify(d) });
+  let r;
+  try { r = await fetch(diaChi(id), { method: 'POST', body: JSON.stringify(d) }); }
+  catch (e) {
+    // «Failed to fetch»: Google không trả lời cho trang web (sai quyền truy cập, chưa lưu mã trước khi triển khai, link sai)
+    const loi = new Error('Máy chủ chưa trả lời. Thầy cô soát giúp 3 chỗ:\n' +
+      '① Bấm «Mở thử link» bên dưới: phải hiện dòng «Máy chủ Web Hoá học 10 (bản đồng nghiệp) đang chạy». ' +
+      'Nếu hiện trang đăng nhập hoặc «không có quyền» → Người có quyền truy cập đang là «Bất kỳ ai có Tài khoản Google» hoặc «Chỉ mình tôi»: vào Triển khai → Quản lý các bản triển khai → ✏️ → chọn «Bất kỳ ai» (không có chữ «Tài khoản Google») → Triển khai.\n' +
+      '② Nếu hiện «Không tìm thấy hàm» / lỗi → mã chưa được Lưu trước khi triển khai: dán lại mã, bấm 💾 Lưu, rồi Triển khai → Tùy chọn triển khai mới, chép link /exec MỚI.\n' +
+      '③ Link phải chép ở mục «Ứng dụng web» lúc triển khai xong (đuôi /exec), không lấy link trên thanh địa chỉ của Apps Script. Tài khoản Gmail của trường mà không có lựa chọn «Bất kỳ ai» → dùng Gmail cá nhân.');
+    loi.moThu = diaChi(id); throw loi;
+  }
   let j; try { j = await r.json(); } catch (e) { throw new Error('Địa chỉ này chưa phải máy chủ Web Hoá 10 (kiểm tra: đã chọn «Bất kỳ ai» chưa, đã dán đúng bản mã chưa).'); }
   if (j.loi) throw new Error(j.loi);
   return j;
@@ -130,10 +140,14 @@ async function noi(id) {
     maMoi = id; try { localStorage.setItem('tw_gv', id); } catch (e) {}
     $('#kiemKq').textContent = '✅ Đã nối máy chủ.' + (Object.keys(c.siSo || {}).length ? ' Lớp: ' + Object.keys(c.siSo).join(', ') : '');
     moBuoc3(c);
-  } catch (e) { $('#kiemKq').textContent = '⚠ ' + e.message; }
+  } catch (e) {
+    $('#kiemKq').textContent = '⚠ ' + e.message;
+    if (e.moThu) { const a = document.createElement('a'); a.href = e.moThu; a.target = '_blank'; a.rel = 'noopener'; a.className = 'chip'; a.style.marginTop = '6px'; a.style.display = 'inline-block'; a.textContent = '🔎 Mở thử link máy chủ'; $('#kiemKq').append(document.createElement('br'), a); }
+  }
 }
 $('#kiem').onclick = () => {
   const id = layMa($('#url').value.trim());
+  if (!id && /\/dev\b/.test($('#url').value)) { $('#kiemKq').textContent = '⚠ Đây là link thử (/dev), chỉ chạy khi đăng nhập. Hãy chép link ở mục «Ứng dụng web» sau khi bấm Triển khai → Tùy chọn triển khai mới (đuôi /exec).'; return; }
   if (!id) { $('#kiemKq').textContent = '⚠ Chưa đúng địa chỉ — phải có dạng https://script.google.com/macros/s/…/exec'; return; }
   noi(id);
 };
