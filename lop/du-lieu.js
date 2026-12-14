@@ -398,6 +398,29 @@ const LICH_TUAN = [
     '10A4': ['cd-b12-sau', 'bai13-elearning-lien-ket-hydrogen', 'cd-b13-t1', 'bai13-luyen-dang'],
   },
 ];
+/* TUẦN CÔ TỰ GIAO TRÊN TRANG CÔ (14/12/2026): thẻ «📌 Giao bài tuần» (giao-lich.js) lưu lên máy chủ,
+   chung.js lấy về và nhớ trong máy (hoa10_lich). Trùng ngày «tu» với tuần ở trên thì lớp nào cô giao trên web, lớp đó theo web.
+   mo = { lớp: { id: giờ mở } } — gộp vào MO_LUC như giờ hẹn viết tay. */
+(function napLichMayChu() {
+  if (typeof CH !== 'undefined' || typeof localStorage === 'undefined') return;
+  let x = null; try { x = JSON.parse(localStorage.getItem('hoa10_lich') || 'null'); } catch (e) {}
+  if (!x || !Array.isArray(x.lich)) return;
+  x.lich.forEach(t => {
+    if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(t.tu || '')) return;
+    let cu = LICH_TUAN.find(a => a.tu === t.tu);
+    if (!cu) LICH_TUAN.push(cu = { tu: t.tu, den: t.den, tuan: '' });
+    if (t.den) cu.den = t.den;
+    if (t.tuan) cu.tuan = t.tuan;
+    Object.keys(t).forEach(k => { if (Array.isArray(t[k])) cu[k] = t[k].slice(); });
+    if (typeof MO_LUC === 'object') Object.entries(t.mo || {}).forEach(([l, ds]) => Object.entries(ds || {}).forEach(([id, g]) => {
+      const h = HOC_LIEU.find(y => y.id === id);
+      [id].concat(h && h.ks ? [h.ks] : []).forEach(k => {
+        const m = MO_LUC[k];
+        MO_LUC[k] = Object.assign(typeof m === 'string' ? Object.fromEntries(Object.keys(SI_SO).map(q => [q, m])) : m || {}, { [l]: g });
+      });
+    }));
+  });
+})();
 /* Ba bảng dưới do máy điền từ LICH_TUAN — đừng sửa tay.
    NHIEM_VU = tuần đang chạy; GIAO_TRUOC = mọi bài các tuần trước; TUAN_CU = từng tuần trước, mới nhất đứng đầu. */
 const NHIEM_VU = Object.assign({ tuan: '' }, CH.nv);   // bản đồng nghiệp: lấy từ máy chủ của thầy cô

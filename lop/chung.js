@@ -19,13 +19,18 @@ kho.set('hoa10_may_chu', MAY_CHU || '');
 /* Bài «sau tiết» của câu hai bậc chỉ mở khi cô đã giao cho lớp của em (NHIEM_VU / GIAO_TRUOC) — tránh làm trước giờ học. */
 function moChoEm(ksMa) {
   const k = typeof KHAO_SAT === 'object' ? KHAO_SAT[ksMa] : null;
-  if (!k || !k.mo) return false;
+  // 14/12/2026: cô GIAO bài cho lớp (thẻ «Giao bài tuần») là mở cho lớp đó, kể cả khảo sát chưa bật «mo» trong khao-sat-du-lieu.js
+  if (!k || !(k.mo || daGiaoEm(ksMa))) return false;
   if (tuDo(ksMa)) return true;   // chương HS tự do làm (CHUONG_TU_DO trong cai-dat.js)
   if (!(k.haiBac && k.loai === 'sau')) {   // bài thường: mở luôn; có hẹn giờ (MO_LUC) thì chỉ mở cho lớp có giờ và đã tới giờ
     if (!(typeof MO_LUC === 'object' && MO_LUC[ksMa])) return true;
-    const g = moLucCua(ksMa); return !!g && Date.now() >= Date.parse(g);
+    const g = moLucCua(ksMa); return g ? Date.now() >= Date.parse(g) : daGiaoEm(ksMa);   // lớp không có giờ: mở nếu cô đã giao
   }
   const gioMo = moLucCua(ksMa); if (gioMo && Date.now() >= Date.parse(gioMo)) return true;   // hẹn giờ mở khoá
+  return daGiaoEm(ksMa);
+}
+/* bài khảo sát ksMa đã được giao cho lớp của em đang vào (tuần này hoặc các tuần trước, đã tới giờ mở) */
+function daGiaoEm(ksMa) {
   const hs = hsLay(); if (!hs) return false;
   const lop = lopCua(hs.ma), giao = [].concat(typeof GIAO_TRUOC === 'object' ? GIAO_TRUOC[lop] || [] : [], typeof NHIEM_VU === 'object' ? NHIEM_VU[lop] || [] : []);
   return HOC_LIEU.some(h => h.ks === ksMa && giao.includes(h.id));
@@ -68,6 +73,24 @@ const laThu = ma => typeof STT_THU !== 'undefined' && +String(ma || '').split('-
     b.querySelector('a').onclick = e => { e.preventDefault(); hsThoat(); location.reload(); };
     document.body.appendChild(b); document.body.style.paddingTop = '26px';
   });
+})();
+
+/* Lịch cô tự giao trên trang cô (14/12/2026): hỏi máy chủ nhiều nhất 3 phút một lần, nhớ trong máy (du-lieu.js đọc).
+   Lịch đổi thì tải lại trang một lần (trừ trang đang làm bài / đang học). Máy chủ cũ chưa có việc «lich» → bỏ qua. */
+(function napLich() {
+  if (typeof CH !== 'undefined' || !MAY_CHU) return;
+  let cu = null; try { cu = JSON.parse(kho.get('hoa10_lich', 'null')); } catch (e) {}
+  if (cu && Date.now() - (cu.luc || 0) < 18e4) return;
+  fetch(MAY_CHU, { method: 'POST', body: JSON.stringify({ viec: 'lich' }) }).then(r => r.json()).then(r => {
+    if (!r || !r.ok || !Array.isArray(r.lich)) return;
+    kho.set('hoa10_lich', JSON.stringify({ luc: Date.now(), lich: r.lich }));
+    if (JSON.stringify(cu && cu.lich || []) === JSON.stringify(r.lich)) return;
+    if (/(khao-sat|xem)\.html$/.test(location.pathname)) return;
+    let vua = 0; try { vua = +sessionStorage.getItem('hoa10_tai_lai') || 0; } catch (e) {}
+    if (Date.now() - vua < 15000) return;
+    try { sessionStorage.setItem('hoa10_tai_lai', String(Date.now())); } catch (e) {}
+    location.reload();
+  }).catch(() => {});
 })();
 
 /* Các tuần TRƯỚC đã giao cho một lớp, mới nhất đứng đầu: [{ten, ngan, ds: [học liệu]}] (01/12/2026).

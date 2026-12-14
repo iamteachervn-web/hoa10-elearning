@@ -164,21 +164,7 @@ veMuc(); veLoc(); ve(); veLop(null);
 /* bấm một lần là ra thứ tự xếp hạng cả lớp (27/11/2026) */
 $('#xepHangLop').innerHTML = '<b style="font-size:15px">🏅 Xếp hạng cả lớp:</b>' + Object.keys(SI_SO).map(l => `<a class="chip" href="lop.html?l=${l}#xephang">${l}</a>`).join('');
 
-/* Việc cần làm ngay: khảo sát cô đang mở — nút to ngay đầu trang (19/11/2026) */
-(function () {
-  const ks = [];   // bản đồng nghiệp: bỏ nút «Việc cần làm ngay» (sếp chốt 14/12/2026)
-  void hien.filter(h => h.ks && KS_MO[h.ks] && !KHAO_SAT[h.ks].haiBac && !tuDo(h.ks));   // câu hai bậc nằm ở nhiệm vụ tuần; khảo sát chương tự do (1, 2) không đưa lên nút to
-  if (!ks.length) return;
-  const hs = hsLay();
-  $('#lamNgay').innerHTML = ks.map(h => {
-    const k = KHAO_SAT[h.ks], daLam = hs && +kho.get('hoa10_ks_' + h.ks + '_' + hs.ma, '0') > 0;
-    return daLam
-      ? `<a class="lam-ngay xong" href="${encodeURI(linkHL(h))}"><span class="ic">✅</span><span><b>Em đã làm ${hoa(h.ten)}</b><small>Cảm ơn em! Cô tính tiến bộ theo lần làm đầu.</small></span></a>`
-      : `<a class="lam-ngay" href="${encodeURI(linkHL(h))}"><span class="ic">📋</span><span><span class="nhan">VIỆC CẦN LÀM NGAY</span><b>${hoa(h.ten)}</b>
-          <small>${k.cau.length} câu · ${k.phut} phút · không lấy điểm · làm một mình, chỉ tính lần đầu</small></span><span class="di">Làm ngay →</span></a>`;
-  }).join('');
-  $$('#lamNgay a').forEach(a => a.addEventListener('click', () => ghiDaHoc(ks[0].id)));
-})();
+/* Nút to «Việc cần làm ngay» đã bỏ (sếp chốt 14/12/2026): khảo sát nằm trong nhiệm vụ tuần cô giao. Khung #lamNgay giữ để gắn dòng nhắc việc tuần trước. */
 
 /* Nhắc việc tuần trước chưa xong, ngay trang chủ (01/12/2026). Hỏi máy chủ nhiều nhất 10 phút một lần cho đỡ tải; nộp bài xong thì hỏi lại. */
 (async function () {

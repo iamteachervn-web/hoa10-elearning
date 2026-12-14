@@ -423,6 +423,7 @@ function trangCo(mk) {
   return { ok: true, ds: ds, cau: cau, hl: hl, dg: dg, luot: soLuot(), capNhat: luc() };
 }
 
+
 /* ---------- riêng bản đồng nghiệp ---------- */
 function kiemMK(mk) {
   mk = String(mk || '');
