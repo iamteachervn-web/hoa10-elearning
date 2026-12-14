@@ -166,7 +166,8 @@ $('#xepHangLop').innerHTML = '<b style="font-size:15px">🏅 Xếp hạng cả l
 
 /* Việc cần làm ngay: khảo sát cô đang mở — nút to ngay đầu trang (19/11/2026) */
 (function () {
-  const ks = hien.filter(h => h.ks && KS_MO[h.ks] && !KHAO_SAT[h.ks].haiBac && !tuDo(h.ks));   // câu hai bậc nằm ở nhiệm vụ tuần; khảo sát chương tự do (1, 2) không đưa lên nút to
+  const ks = [];   // bản đồng nghiệp: bỏ nút «Việc cần làm ngay» (sếp chốt 14/12/2026)
+  void hien.filter(h => h.ks && KS_MO[h.ks] && !KHAO_SAT[h.ks].haiBac && !tuDo(h.ks));   // câu hai bậc nằm ở nhiệm vụ tuần; khảo sát chương tự do (1, 2) không đưa lên nút to
   if (!ks.length) return;
   const hs = hsLay();
   $('#lamNgay').innerHTML = ks.map(h => {
